@@ -1,22 +1,28 @@
 # Architecture
 
-storyvox is a multi-module Gradle project. Modules in dependency order:
+storyvox is a multi-module Gradle project — **thirteen modules** as of v0.4.83. Modules in rough dependency order:
 
 ## Module graph
 
 ```
 :app                ← single AndroidApp module; Hilt entry point, navigation, MainActivity
 :feature            ← screens (Compose UI, ViewModels)
-:core-data          ← Room DB, repositories
+:core-data          ← Room DB, repositories, FictionSource contract
 :core-llm           ← LLM router (provider-agnostic chat + sessions)
-:core-playback      ← TTS engine wrapper, PlaybackController, MediaSession service
+:core-playback      ← TTS engine wrapper, PlaybackController, MediaSession service,
+                       Tier 3 multi-engine producer
 :core-ui            ← Library Nocturne theme, brass tokens, shared composables
 :source-royalroad   ← FictionSource for royalroad.com (HTML scraping)
-:source-github      ← FictionSource for GitHub (book.toml + bare-repo)
-:source-mempalace   ← FictionSource for self-hosted Memory Palace
-:source-azure       ← stubs for Azure HD voices (in flight)
-:wear               ← Wear OS companion
+:source-github      ← FictionSource for GitHub (book.toml + bare-repo + OAuth Device Flow)
+:source-mempalace   ← FictionSource for self-hosted Memory Palace (LAN-only)
+:source-rss         ← FictionSource for RSS / Atom feeds + storyvox-feeds suggestions
+:source-epub        ← FictionSource for local EPUB folders (SAF + OPF parser)
+:source-outline     ← FictionSource for self-hosted Outline wikis
+:source-azure       ← VoiceEngine for Azure HD cloud voices (BYOK, remote)
+:wear               ← Wear OS companion (experimental)
 ```
+
+The TTS engine itself is **not a module in this repo** — it's the `:engine-lib` AAR from [jphein/VoxSherpa-TTS](https://github.com/jphein/VoxSherpa-TTS) pulled in via JitPack as a transitive dependency on `:core-playback`.
 
 ## Key abstractions
 
@@ -34,7 +40,11 @@ interface FictionSource {
 }
 ```
 
-Hilt multibinds them as a `Set<FictionSource>`; `FictionRepository` resolves the right one by `key`. Adding a backend (e.g. Notion #233) is a new module + a new entry in the multibinding set.
+Hilt multibinds them as a `Set<FictionSource>`; `FictionRepository` resolves the right one by `key`. RSS, EPUB, and Outline all landed against this contract without changes elsewhere. Adding the next backend (e.g. Notion [#233](https://github.com/jphein/storyvox/issues/233)) is a new module + a new entry in the multibinding set.
+
+### `VoiceEngine` (multi-backend TTS)
+
+The same plug-in pattern applied to TTS engines. Local Piper/Kokoro and remote Azure HD both implement `VoiceEngine` and bind into a `Map<EngineKind, VoiceEngine>` in `:core-playback`. `EnginePlayer` routes synthesis to whichever engine the currently-selected voice belongs to, with offline fallback to the local engine if Azure errors mid-chapter.
 
 ### `PlaybackController`
 

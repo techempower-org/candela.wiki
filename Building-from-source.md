@@ -19,7 +19,7 @@ The signed debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Modules
 
-Multi-module — `:app`, `:feature`, `:core-data`, `:core-llm`, `:core-playback`, `:core-ui`, `:source-royalroad`, `:source-github`, `:source-mempalace`, `:source-azure`, `:wear`. See [Architecture](Architecture).
+Thirteen modules — `:app`, `:feature`, `:core-data`, `:core-llm`, `:core-playback`, `:core-ui`, `:source-royalroad`, `:source-github`, `:source-mempalace`, `:source-rss`, `:source-epub`, `:source-outline`, `:source-azure`, `:wear`. See [Architecture](Architecture).
 
 ## Tests
 

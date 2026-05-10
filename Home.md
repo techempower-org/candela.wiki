@@ -1,8 +1,8 @@
 # storyvox wiki
 
-Welcome to the storyvox wiki. storyvox is a neural-voice audiobook player for serial fiction — Royal Road, GitHub, and Memory Palace as backends; an in-process VoxSherpa TTS engine; AI chat per fiction across seven LLM providers; built for Android phones, tablets, and Wear OS.
+Welcome to the storyvox wiki. storyvox is a neural-voice audiobook player for any text you have — Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, self-hosted Outline wikis, and Memory Palace as fiction backends; an in-process VoxSherpa TTS engine with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v0.4.55](https://github.com/jphein/storyvox/releases) — three fiction sources, AI chat, GitHub OAuth, MemPalace integration, Settings redesign, shake-to-extend sleep timer.
+📦 **Latest release:** [v0.4.83](https://github.com/jphein/storyvox/releases) — Tier 3 multi-engine parallel synthesis (twin Engines/Threads sliders), Azure HD voices as optional cloud TTS backend (BYOK), six fiction sources (Royal Road, GitHub, RSS, EPUB, Outline, Memory Palace), smart-resume CTA, AI Sessions surface.
 
 📖 **Source:** [github.com/jphein/storyvox](https://github.com/jphein/storyvox) · **License:** GPL-3.0
 
@@ -11,12 +11,14 @@ Welcome to the storyvox wiki. storyvox is a neural-voice audiobook player for se
 ## Pages
 
 - **[Getting started](Getting-started)** — Install, sign-in, first listen
-- **[Fiction sources](Fiction-sources)** — Royal Road, GitHub, Memory Palace
-- **[AI chat](AI-chat)** — Seven providers, grounding, recaps
-- **[Voices](Voices)** — Piper, Kokoro, voice library
+- **[Fiction sources](Fiction-sources)** — Royal Road, GitHub, RSS, EPUB, Outline, Memory Palace
+- **[AI chat](AI-chat)** — Seven providers, grounding, recaps, sessions
+- **[Voices](Voices)** — Piper, Kokoro, Azure HD, voice library
+- **[Voice catalog](Voice-catalog)** — Flat reference of all 118 catalog entries
 - **[Settings reference](Settings-reference)** — Every knob explained
 - **[Architecture](Architecture)** — Modules, data flow, key abstractions
 - **[Building from source](Building-from-source)** — Toolchain, gradle, signing
+- **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 ## Quick links
 

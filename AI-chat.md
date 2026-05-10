@@ -49,7 +49,11 @@ The chapter recap modal generates a recap via the active LLM, and offers a "Read
 
 ## Sessions
 
-Past chats live in `LlmSessionRepository`. The Sessions surface (Settings → AI → Sessions) is in flight at [#218](https://github.com/jphein/storyvox/issues/218) — review history, delete sessions, jump back into one.
+Past chats live in `LlmSessionRepository`. The Sessions surface (Settings → AI → Sessions) shipped in v0.4.55+ ([#218](https://github.com/jphein/storyvox/issues/218)) — review history, delete sessions, jump back into one.
+
+## Read-aloud per turn
+
+Every assistant turn in chat has a small **Read aloud** button next to it ([#214](https://github.com/jphein/storyvox/issues/214)). Tapping it routes the turn through the same TTS pipeline as chapter playback — same engine, same selected voice, same per-voice speed/pitch. Useful for the long-recap quick action, or for anything you'd rather hear than read.
 
 ## Privacy
 
