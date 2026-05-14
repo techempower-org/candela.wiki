@@ -22,7 +22,7 @@ storyvox is a multi-module Gradle project — **thirteen modules** as of v0.4.83
 :wear               ← Wear OS companion (experimental)
 ```
 
-The TTS engine itself is **not a module in this repo** — it's the `:engine-lib` AAR from [jphein/VoxSherpa-TTS](https://github.com/jphein/VoxSherpa-TTS) pulled in via JitPack as a transitive dependency on `:core-playback`.
+The TTS engine itself is **not a module in this repo** — it's the `:engine-lib` AAR from [techempower-org/VoxSherpa-TTS](https://github.com/techempower-org/VoxSherpa-TTS) pulled in via JitPack as a transitive dependency on `:core-playback`.
 
 ## Key abstractions
 
@@ -40,7 +40,7 @@ interface FictionSource {
 }
 ```
 
-Hilt multibinds them as a `Set<FictionSource>`; `FictionRepository` resolves the right one by `key`. RSS, EPUB, and Outline all landed against this contract without changes elsewhere. Adding the next backend (e.g. Notion [#233](https://github.com/jphein/storyvox/issues/233)) is a new module + a new entry in the multibinding set.
+Hilt multibinds them as a `Set<FictionSource>`; `FictionRepository` resolves the right one by `key`. RSS, EPUB, and Outline all landed against this contract without changes elsewhere. Adding the next backend (e.g. Notion [#233](https://github.com/techempower-org/storyvox/issues/233)) is a new module + a new entry in the multibinding set.
 
 ### `VoiceEngine` (multi-backend TTS)
 

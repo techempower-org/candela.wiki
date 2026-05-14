@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The questions that actually come up. If your problem isn't here, file an [issue](https://github.com/jphein/storyvox/issues/new) — chances are someone else hit the same thing.
+The questions that actually come up. If your problem isn't here, file an [issue](https://github.com/techempower-org/storyvox/issues/new) — chances are someone else hit the same thing.
 
 ## Sideload install
 
@@ -19,20 +19,20 @@ You only do this once per source app.
 
 Two cases to know:
 
-1. **Pre-`v0.4.15` debug build → `v0.4.15+` build.** The signing fingerprint changed when we checked in a stable debug keystore ([#15](https://github.com/jphein/storyvox/pull/15)). Uninstall the old debug build once, then install the new one. Library, voices, and progress are not preserved across this one-time migration.
+1. **Pre-`v0.4.15` debug build → `v0.4.15+` build.** The signing fingerprint changed when we checked in a stable debug keystore ([#15](https://github.com/techempower-org/storyvox/pull/15)). Uninstall the old debug build once, then install the new one. Library, voices, and progress are not preserved across this one-time migration.
 2. **Release build → debug build (or vice versa).** Different signing certificates. Uninstall the other one first.
 
 From `v0.4.15` onward, debug-to-debug upgrades and release-to-release upgrades work in place.
 
 ### "Parse error" on install
 
-The APK download was incomplete or corrupted. Re-download from the [Releases page](https://github.com/jphein/storyvox/releases) — verify the file size matches the GitHub asset size before opening.
+The APK download was incomplete or corrupted. Re-download from the [Releases page](https://github.com/techempower-org/storyvox/releases) — verify the file size matches the GitHub asset size before opening.
 
 ## First-launch voice picker
 
 ### The voice download spinner sticks forever
 
-Voices download from `voices-v2` on `jphein/VoxSherpa-TTS`. Two things to check:
+Voices download from `voices-v2` on `techempower-org/VoxSherpa-TTS`. Two things to check:
 
 1. **Network.** First-launch voice download requires Wi-Fi by default. Toggle off **Settings → Library & Sync → Wi-Fi only** if you want to download on cellular.
 2. **Available storage.** Piper voices are 14–30 MB; Kokoro is ~330 MB. If your device is near full, the install fails silently. Free 500+ MB and retry.
@@ -41,7 +41,7 @@ If it still hangs, **Settings → Voice library → long-press the voice → Del
 
 ### "Voice download failed: HTTP 404"
 
-You're probably on an outdated app build whose `VoiceCatalog.kt` references voices that have been replaced or removed in `voices-v2`. Update to the latest [release](https://github.com/jphein/storyvox/releases) — the catalog is compiled into the APK, so app updates pick up catalog changes.
+You're probably on an outdated app build whose `VoiceCatalog.kt` references voices that have been replaced or removed in `voices-v2`. Update to the latest [release](https://github.com/techempower-org/storyvox/releases) — the catalog is compiled into the APK, so app updates pick up catalog changes.
 
 ## Playback
 
@@ -118,7 +118,7 @@ Royal Road, GitHub Search, RSS, Outline, and MemPalace tabs all use infinite scr
 
 ### RSS feed shows up but plays the same chapter every time
 
-This was a real bug ([fix in 7904232](https://github.com/jphein/storyvox/commit/7904232)). Update to v0.4.71 or newer — the chapter routing was being short-circuited on duplicate-keyed feed items.
+This was a real bug ([fix in 7904232](https://github.com/techempower-org/storyvox/commit/7904232)). Update to v0.4.71 or newer — the chapter routing was being short-circuited on duplicate-keyed feed items.
 
 ### Outline collection 404s
 
@@ -138,6 +138,6 @@ Wear OS support is **experimental**. The `:wear` module builds and pairs via `pl
 
 If your problem isn't here:
 
-1. Search [open issues](https://github.com/jphein/storyvox/issues).
-2. Search [closed issues](https://github.com/jphein/storyvox/issues?q=is%3Aissue+is%3Aclosed) — most users' problems are reproductions of something we already fixed.
+1. Search [open issues](https://github.com/techempower-org/storyvox/issues).
+2. Search [closed issues](https://github.com/techempower-org/storyvox/issues?q=is%3Aissue+is%3Aclosed) — most users' problems are reproductions of something we already fixed.
 3. File a new one with: device model, Android version, app version (Settings → About), and what you did right before the problem.

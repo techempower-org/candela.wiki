@@ -6,7 +6,7 @@ Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v0.4.83. 
 - **Kokoro** (in-process, local) — 53 voices in one ~330 MB multi-speaker model.
 - **Azure HD** (remote, BYOK) — 20 voices, no local download, billed by Microsoft to your key.
 
-The narrative version of this catalog lives at the website's [Voices page](https://jphein.github.io/storyvox/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
+The narrative version of this catalog lives at the website's [Voices page](https://techempower-org.github.io/storyvox/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
 
 ## How IDs are structured
 

@@ -1,15 +1,21 @@
 # Fiction sources
 
-storyvox has **six fiction backends** as of v0.4.83. Each can be toggled on/off independently in Settings → Library & Sync (#221). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
+storyvox has **twelve fiction backends** as of v0.5.22. Each can be toggled on/off independently in Settings → Library & Sync (#221). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
 
 | Source | Module | Status | Hosted by |
 |--------|--------|--------|-----------|
 | Royal Road | `:source-royalroad` | Shipped (v0.1.x) | royalroad.com |
 | GitHub | `:source-github` | Shipped (v0.4.x) | github.com |
 | Memory Palace | `:source-mempalace` | Shipped (v0.4.x) | you (LAN-only) |
-| RSS / Atom feeds | `:source-rss` | Shipped (v0.4.71+, [#236](https://github.com/jphein/storyvox/issues/236)) | any feed publisher |
-| Local EPUB folder | `:source-epub` | Shipped (v0.4.71+, [#235](https://github.com/jphein/storyvox/issues/235)) | your device |
-| Outline (self-hosted wiki) | `:source-outline` | Shipped (v0.4.78+, [#245](https://github.com/jphein/storyvox/issues/245)) | you (your Outline server) |
+| RSS / Atom feeds | `:source-rss` | Shipped (v0.4.71+, [#236](https://github.com/techempower-org/storyvox/issues/236)) | any feed publisher |
+| Local EPUB folder | `:source-epub` | Shipped (v0.4.71+, [#235](https://github.com/techempower-org/storyvox/issues/235)) | your device |
+| Outline (self-hosted wiki) | `:source-outline` | Shipped (v0.4.78+, [#245](https://github.com/techempower-org/storyvox/issues/245)) | you (your Outline server) |
+| Project Gutenberg | `:source-gutenberg` | Shipped (v0.5.x, [#237](https://github.com/techempower-org/storyvox/issues/237)) | gutenberg.org / Gutendex |
+| Archive of Our Own | `:source-ao3` | Shipped (v0.5.x, [#381](https://github.com/techempower-org/storyvox/issues/381)) | archiveofourown.org |
+| Standard Ebooks | `:source-standard-ebooks` | Shipped (v0.5.x, [#375](https://github.com/techempower-org/storyvox/issues/375)) | standardebooks.org |
+| Wikipedia | `:source-wikipedia` | Shipped (v0.5.x, [#377](https://github.com/techempower-org/storyvox/issues/377)) | `<lang>.wikipedia.org` |
+| KVMR Community Radio | `:source-kvmr` | Shipped (v0.5.20, [#374](https://github.com/techempower-org/storyvox/issues/374)) | kvmr.org (live AAC stream) |
+| Notion | `:source-notion` | Shipped (v0.5.22+, [#233](https://github.com/techempower-org/storyvox/issues/233) + [#390](https://github.com/techempower-org/storyvox/issues/390)) | notion.so / your workspace |
 
 ## Royal Road
 
@@ -26,7 +32,7 @@ The flagship source — full-fidelity browsing with the same filter set as the w
 Browse fiction repos hosted on GitHub. Each repo with a `book.toml` (mdbook layout) becomes a fiction; chapters resolve from `SUMMARY.md` and the linked markdown files.
 
 **Backends within the source:**
-- **Registry** — curated list at [storyvox-registry](https://github.com/jphein/storyvox-registry).
+- **Registry** — curated list at [storyvox-registry](https://github.com/techempower-org/storyvox-registry).
 - **Search** — live `/search/repositories` calls.
 - **Topic-tag multi-select + archived qualifier** for refining search.
 - **My Repos / Starred / Gists** — visible only when signed in (#200, #201, #202).
@@ -37,11 +43,11 @@ Browse fiction repos hosted on GitHub. Each repo with a `book.toml` (mdbook layo
 - "Enable private repos" toggle in Settings upgrades to `read:user repo gist` on next sign-in.
 - Lifts anon 60 req/hr → 5,000 req/hr.
 
-**Manifest formats supported:** mdbook (`book.toml`), bare README + chapter files, `storyvox.json` (custom). HonKit (`book.json`) is tracked at [#123](https://github.com/jphein/storyvox/issues/123).
+**Manifest formats supported:** mdbook (`book.toml`), bare README + chapter files, `storyvox.json` (custom). HonKit (`book.json`) is tracked at [#123](https://github.com/techempower-org/storyvox/issues/123).
 
 ## Memory Palace
 
-Mount your own [Memory Palace](https://github.com/jphein/mempalace) as a Browse backend. Diary entries and KG-timeline chapters render as fictions.
+Mount your own [Memory Palace](https://github.com/techempower-org/mempalace) as a Browse backend. Diary entries and KG-timeline chapters render as fictions.
 
 **Setup:** Settings → Memory Palace → host (e.g. `http://palace.local:9080`) + API key. Hit "Test connection" first.
 
@@ -51,13 +57,13 @@ Mount your own [Memory Palace](https://github.com/jphein/mempalace) as a Browse 
 
 ## RSS / Atom feeds
 
-Subscribe to any RSS or Atom feed; each item becomes a chapter, the feed itself becomes a fiction. Suggested-feeds list is curated in the separate [storyvox-feeds](https://github.com/jphein/storyvox-feeds) repo and fetched at runtime ([#246](https://github.com/jphein/storyvox/issues/246)) — bumping that list is a docs-only change in storyvox-feeds, no app release required.
+Subscribe to any RSS or Atom feed; each item becomes a chapter, the feed itself becomes a fiction. Suggested-feeds list is curated in the separate [storyvox-feeds](https://github.com/techempower-org/storyvox-feeds) repo and fetched at runtime ([#246](https://github.com/techempower-org/storyvox/issues/246)) — bumping that list is a docs-only change in storyvox-feeds, no app release required.
 
 **Setup:** Browse → RSS tab → either pick a suggested feed or paste a URL.
 
 **Caveats:**
 - Some feeds publish full content; some publish summaries with a "read more" link. storyvox plays whatever's in the feed item — partial content stays partial.
-- A bug in early v0.4.7x routed every feed item to chapter 0 ("always plays the first one") — fixed in [7904232](https://github.com/jphein/storyvox/commit/7904232). Update if you're seeing this.
+- A bug in early v0.4.7x routed every feed item to chapter 0 ("always plays the first one") — fixed in [7904232](https://github.com/techempower-org/storyvox/commit/7904232). Update if you're seeing this.
 
 ## Local EPUB folder
 
@@ -78,6 +84,50 @@ Treat your [Outline](https://www.getoutline.com) wiki as a fiction source — co
 
 **Caveats:** storyvox is read-only against Outline. Updates in Outline propagate on next chapter poll.
 
+## Project Gutenberg
+
+The 70,000+ public-domain book catalog. Storyvox queries the [Gutendex](https://gutendex.com) JSON wrapper for catalog/search and downloads each book's EPUB once on tap. Chapters render through the same `:source-epub` parser as local EPUB files. **Most legally clean source in the roster** — Gutenberg actively encourages programmatic access.
+
+## Archive of Our Own
+
+14M+ fanfiction works. Discovery is per-tag via AO3's documented Atom feeds; content is the official EPUB download per work (same shape as Gutenberg). **Default OFF** on fresh installs because AO3 includes Explicit-rated works — opt in from Settings → Library & Sync.
+
+## Standard Ebooks
+
+~900 hand-curated, typographically polished public-domain classics. Same CC0 legal posture as Gutenberg; the differentiator is editorial polish (cover art, consistent typography, proofreading). Tap-to-add downloads the recommended EPUB.
+
+## Wikipedia
+
+First non-fiction long-form backend. Each article is one fiction; each top-level `<h2>` section is one chapter (chapter 0 = "Introduction"). The Wikipedia REST API at `<lang>.wikipedia.org` drives both discovery (featured + most-read for Popular, opensearch for Search) and content. Language code is configurable per-user in Settings.
+
+## KVMR Community Radio
+
+First audio-stream backend. KVMR is the community radio station for Nevada City, California. The source surfaces one fiction with one chapter ("Live") whose `audioUrl` points at KVMR's public AAC stream; playback bypasses the TTS pipeline and routes through Media3 / ExoPlayer directly. Pattern generalizes to any future radio-stream backend (#373 architecture seam).
+
+## Notion
+
+Treat any [Notion](https://www.notion.so) database as a fiction catalog. Each page in the database becomes one fiction; pages split into chapters on every `heading_1` boundary (chapter 0 = "Introduction" — the lead paragraph cluster before the first heading_1).
+
+**Default database:** the bundled default points at the **techempower.org content database** ([#390](https://github.com/techempower-org/storyvox/issues/390)) — fresh installs land pre-configured for TechEmpower content. Existing users with a different stored value keep it.
+
+**Setup:** Settings → Library & Sync → Notion:
+- **Database ID** — paste from your Notion database URL (the 32-character hex string, with or without hyphens).
+- **Integration token** — create at [notion.so/my-integrations](https://www.notion.so/my-integrations), then share your database with the integration. Stored encrypted; never displayed.
+
+**Caveats:**
+- Notion's REST API requires authentication on every call — there is no anonymous tier and "public share" pages don't have a REST surface. The toggle defaults ON but the source returns AuthRequired until you paste a token.
+- Property mapping: storyvox finds the database's mandatory **title** property by type (not by name — title properties can be named anything). Description tries `Description` / `Summary` / `Abstract` then falls back to any rich_text property. Author tries `Author` / `By` / etc. Tags pull from any `Tags` / `Categories` / `Topics` multi-select.
+
 ## Adding a backend
 
-[#233](https://github.com/jphein/storyvox/issues/233) tracks Notion as the next candidate backend. The plumbing for arbitrary backends (Hilt multibinding, on/off toggle, settings UI) was generalized in #221A — new sources only need a Gradle module, a `FictionSource` impl, and a chip color. RSS, EPUB, and Outline all landed against this contract without changes elsewhere.
+The plumbing for arbitrary backends (Hilt multibinding, on/off toggle, settings UI) was generalized in #221A. New sources only need:
+
+1. A Gradle module declaring an `android.library` + Hilt + kotlinx-serialization (if HTTP).
+2. A `FictionSource` implementation.
+3. A `@StringKey @IntoMap` binding in a DI module.
+4. An entry in `SourceIds` (in `:core-data`).
+5. A `BrowseSourceKey` enum value (in `:feature`).
+6. A toggle field + key on `UiSettings` and `SettingsRepositoryUiImpl`.
+7. A switch row in `SettingsScreen.kt`.
+
+The Notion source (`:source-notion`) is the most recent template; `:source-wikipedia` is a similar shape for HTTP-backed sources. See the [Building from source](Building-from-source) page for the dev-setup details.

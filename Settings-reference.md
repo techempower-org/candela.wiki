@@ -7,7 +7,7 @@ Settings are organized into 8 sections in touch-frequency order, each with a bra
 - **Voice library** — engine-grouped picker for installing/swapping voices. ★ favorites surface to the top. Includes Piper (45), Kokoro (53), and — once configured — Azure HD (20).
 - **Default speed** — 0.5×–4× slider (#194). **Per-voice defaults** persist (#195).
 - **Default pitch** — ±20% slider. **Per-voice defaults** persist (#195).
-- **Azure** — BYOK setup for Azure Cognitive Services HD voices ([#182–#186](https://github.com/jphein/storyvox/issues/182)).
+- **Azure** — BYOK setup for Azure Cognitive Services HD voices ([#182–#186](https://github.com/techempower-org/storyvox/issues/182)).
   - Key (paste from Azure portal)
   - Region (e.g. `eastus`, `westeurope`)
   - **Test connection** — round-trips the synthesis API to validate
@@ -21,7 +21,7 @@ Settings are organized into 8 sections in touch-frequency order, each with a bra
 ## 3. Performance & Buffering (Speed)
 
 - **Warm-up Wait** — ON shows a brass spinner during engine cold-start; OFF starts playback immediately and accepts brief silence (#98 Mode A).
-- **Punctuation Cadence** — slider for inter-sentence pause (#90 / #109). On Kokoro, also drives the model's `silence_scale` for within-sentence breaths ([#196](https://github.com/jphein/storyvox/issues/196)).
+- **Punctuation Cadence** — slider for inter-sentence pause (#90 / #109). On Kokoro, also drives the model's `silence_scale` for within-sentence breaths ([#196](https://github.com/techempower-org/storyvox/issues/196)).
 - **Buffer (chunks)** — render-ahead depth. Default 64. Experimental zone unlocks up to 3000 (#138). Slider takes effect mid-listen.
 - **Engines (Tier 3)** — 1–8 parallel VoxSherpa instances. Each adds ~50 MB RAM (Kokoro). Bump first when synthesis falls behind.
 - **Threads / engine (Tier 3)** — thread-pool size per engine instance. Bump after Engines if you still need throughput.
@@ -33,8 +33,8 @@ The producer thread is pinned to `URGENT_AUDIO` priority so it doesn't get desch
 - **Active provider** — Claude / Teams / OpenAI / Vertex / Bedrock / Foundry / Ollama. See [AI chat](AI-chat).
 - **Per-provider model chips** — pick which model to use within each provider.
 - **Chat grounding** — toggles for what context the chat sees (chapter title, current sentence, full chapter, full book so far).
-- **Sessions** ([#218](https://github.com/jphein/storyvox/issues/218)) — review past chats, delete sessions, jump back into one.
-- **Read aloud per assistant turn** ([#214](https://github.com/jphein/storyvox/issues/214)) — toggle the inline read-aloud button on chat replies.
+- **Sessions** ([#218](https://github.com/techempower-org/storyvox/issues/218)) — review past chats, delete sessions, jump back into one.
+- **Read aloud per assistant turn** ([#214](https://github.com/techempower-org/storyvox/issues/214)) — toggle the inline read-aloud button on chat replies.
 - **Forget all AI settings** — wipes keys + history.
 
 ## 5. Library & Sync (LibraryBooks)
@@ -42,9 +42,9 @@ The producer thread is pinned to `URGENT_AUDIO` priority so it doesn't get desch
 - **Royal Road** (#221) — show/hide in Browse picker.
 - **GitHub** (#221) — show/hide in Browse picker.
 - **Memory Palace** (#221) — show/hide in Browse picker.
-- **RSS feeds** ([#236](https://github.com/jphein/storyvox/issues/236)) — show/hide in Browse picker.
-- **EPUB folder** ([#235](https://github.com/jphein/storyvox/issues/235)) — show/hide in Browse picker. **Choose folder** picks the source folder via SAF.
-- **Outline** ([#245](https://github.com/jphein/storyvox/issues/245)) — show/hide in Browse picker. URL + API token + **Test connection**.
+- **RSS feeds** ([#236](https://github.com/techempower-org/storyvox/issues/236)) — show/hide in Browse picker.
+- **EPUB folder** ([#235](https://github.com/techempower-org/storyvox/issues/235)) — show/hide in Browse picker. **Choose folder** picks the source folder via SAF.
+- **Outline** ([#245](https://github.com/techempower-org/storyvox/issues/245)) — show/hide in Browse picker. URL + API token + **Test connection**.
 - **Wi-Fi only** — don't poll for new chapters on cellular. First-launch defaults RSS-only on, perf toggles off (#246 follow-up).
 - **Update check interval** — every 1–24h.
 
