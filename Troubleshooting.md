@@ -34,7 +34,7 @@ The APK download was incomplete or corrupted. Re-download from the [Releases pag
 
 Voices download from `voices-v2` on `techempower-org/VoxSherpa-TTS`. Two things to check:
 
-1. **Network.** First-launch voice download requires Wi-Fi by default. Toggle off **Settings → Library & Sync → Wi-Fi only** if you want to download on cellular.
+1. **Network.** First-launch voice download requires Wi-Fi by default. Toggle off **Settings → Plugins → Wi-Fi only** if you want to download on cellular.
 2. **Available storage.** Piper voices are 14–30 MB; Kokoro is ~330 MB. If your device is near full, the install fails silently. Free 500+ MB and retry.
 
 If it still hangs, **Settings → Voice library → long-press the voice → Delete partial** and retry the download.
@@ -65,6 +65,10 @@ If you've been on storyvox since v0.4.x and never re-downloaded voices, the old 
 
 Update to v0.4.83+. The Library Resume CTA is now **smart-resume** — it respects your last paused/playing intent so it won't auto-play unless you were playing when you last left.
 
+### Cold launch feels slow
+
+v0.5.46+ release builds cold-launch in ~0.8 s on a Galaxy Tab A7 Lite (down from 6.7 s) thanks to R8 + Baseline Profile + `isDebuggable=false`. If you're on a CI-built debug APK from `main` (which has `isDebuggable=true`), expect closer to the older numbers — debug builds skip R8 entirely. Pick a tagged release for the optimized path.
+
 ## Azure HD voices (BYOK)
 
 ### "Test connection" fails
@@ -91,14 +95,14 @@ Codes from `https://github.com/login/device` are valid for 15 minutes. If you ex
 
 ### "Insufficient scope" when accessing private repos
 
-Private-repo access is opt-in. **Settings → Library & Sync → GitHub → Allow private repos** must be on, AND your initial OAuth grant has to include the `repo` scope. If you opted out of private repos at first sign-in, sign out and back in — storyvox will re-request consent with the wider scope.
+Private-repo access is opt-in. **Settings → Plugins → GitHub → Allow private repos** must be on, AND your initial OAuth grant has to include the `repo` scope. If you opted out of private repos at first sign-in, sign out and back in — storyvox will re-request consent with the wider scope.
 
 ### "My Repos" is empty after signing in
 
 Two checks:
 
 1. Hit pull-to-refresh on the My Repos tab. The list lazy-loads on first open.
-2. Check **Settings → Library & Sync → GitHub → Status** for the rate-limit indicator. Authenticated requests have 5,000/hr — you should never hit this casually, but a runaway poll bug could.
+2. Check **Settings → Plugins → GitHub → Status** for the rate-limit indicator. Authenticated requests have 5,000/hr — you should never hit this casually, but a runaway poll bug could.
 
 ## Browse infinite scroll
 
@@ -114,7 +118,7 @@ Royal Road, GitHub Search, RSS, Outline, and MemPalace tabs all use infinite scr
 
 ### "No EPUB folder selected"
 
-**Settings → Library & Sync → EPUB** prompts for a folder via the Storage Access Framework. Pick a folder that contains `.epub` files (not the EPUBs themselves — a folder of them). Storyvox parses each EPUB's `.opf` manifest to extract chapters.
+**Settings → Plugins → EPUB** prompts for a folder via the Storage Access Framework. Pick a folder that contains `.epub` files (not the EPUBs themselves — a folder of them). Storyvox parses each EPUB's `.opf` manifest to extract chapters.
 
 ### RSS feed shows up but plays the same chapter every time
 
@@ -122,11 +126,19 @@ This was a real bug ([fix in 7904232](https://github.com/techempower-org/storyvo
 
 ### Outline collection 404s
 
-Outline self-hosts; storyvox needs your Outline server's URL + an API token from your Outline user settings. **Settings → Library & Sync → Outline → URL** must include the protocol (`https://outline.example.com`).
+Outline self-hosts; storyvox needs your Outline server's URL + an API token from your Outline user settings. **Settings → Plugins → Outline → URL** must include the protocol (`https://outline.example.com`).
+
+### Notion "Set up Notion in Settings" banner
+
+Fresh installs land pre-configured for the TechEmpower resource library on the Notion source, but until you paste a Notion integration token the source returns AuthRequired. Tap **Set up Notion in Settings** in the banner to open Settings → Plugins → Notion, paste an integration token from [notion.so/my-integrations](https://www.notion.so/my-integrations), and the demo content lights up.
+
+### Telegram / Slack / Matrix backend is OFF after upgrading
+
+v0.5.51 added these four backends (Telegram, Palace Project, Slack, Matrix) as default-OFF on fresh installs — the onboarding is high-friction (bot tokens for Telegram/Slack, homeserver + access token for Matrix) so they need an explicit opt-in. **Settings → Plugins → (source name) → toggle on**, then provide the credentials.
 
 ### MemPalace shows "Daemon offline"
 
-MemPalace is LAN-only by design. Storyvox connects to your palace daemon's HTTP API; both phone and palace must be on the same network. If the daemon is reachable from a desktop browser but not from storyvox, check **Settings → Library & Sync → Memory Palace → Daemon URL** — it has to be the IP your phone can reach (often `http://<host>.local:<port>` or `http://10.x.x.x:<port>`).
+MemPalace is LAN-only by design. Storyvox connects to your palace daemon's HTTP API; both phone and palace must be on the same network. If the daemon is reachable from a desktop browser but not from storyvox, check **Settings → Plugins → Memory Palace → Daemon URL** — it has to be the IP your phone can reach (often `http://<host>.local:<port>` or `http://10.x.x.x:<port>`).
 
 ## Wear OS
 

@@ -11,21 +11,24 @@ storyvox is sideload-only today. Tagged releases attach a signed debug APK to th
 
 ## First launch
 
-storyvox opens on the **Playing** tab. From there:
+storyvox opens on the **Library** tab. The bottom-of-screen dock is `{Playing · Library · Voices · Settings}` (the four-tab dock settled in v0.5.50 after the v0.5.40 nav restructure).
 
-- **Library** — your saved fictions. The Resume button uses [smart-resume](https://github.com/techempower-org/storyvox/releases/tag/v0.4.83) — it respects your last paused/playing intent, so it won't auto-play at you when you opened the app to read.
-- **Follows** — synced from Royal Road if you sign in
-- **Browse** — twelve backends: Royal Road, GitHub, RSS, EPUB, Outline, Memory Palace, Project Gutenberg, Archive of Our Own, Standard Ebooks, Wikipedia, KVMR live radio, Notion
-- **Settings** — see [Settings reference](Settings-reference)
+Library leads with the brass **TechEmpower hero card** — tap it to reach **TechEmpower Home** (Discord peer support, dial 211, Browse the resource library, About TechEmpower). Library sub-tabs sit above the dock: `Library · Browse · Follows · Inbox · History`.
 
-Tap a fiction to open the detail screen. Hit "Listen" or pick a chapter to start playback. The first chapter triggers a one-time voice-model download (Piper "amy" by default, ~30 MB).
+- **Library** — your saved fictions, filtered by All / Reading / Read / Wishlist chips. The Resume button uses [smart-resume](https://github.com/techempower-org/storyvox/releases/tag/v0.4.83) — it respects your last paused/playing intent, so it won't auto-play at you when you opened the app to read.
+- **Browse** — twenty-one fiction backends. The Notion chip is selected by default (v0.5.48+) and shows TechEmpower's resource library (Guides, Resources, About, Donate). Other chips: Royal Road, GitHub, RSS, EPUB, Outline, Memory Palace, Project Gutenberg, AO3, Standard Ebooks, Wikipedia, Wikisource, Radio (30k+ stations), Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, plus the Readability catch-all for arbitrary URLs.
+- **Follows** — synced from Royal Road if you sign in.
+- **Settings** — see [Settings reference](Settings-reference).
+
+Tap a fiction to open the detail screen. Hit "Listen" or pick a chapter to start playback. The first chapter triggers a one-time voice-model download (Piper "amy" by default, ~30 MB; KittenTTS as the lightest tier is ~24 MB shared across 8 speakers).
 
 ## Picking a voice
 
-Settings → Voice & Playback → "Voice library." You'll see three engine groups:
+Settings → Voice library. You'll see three local engine groups plus the optional cloud backend:
 
 - **Piper** — compact (~14–30 MB), one-speaker-per-model, fast on every device. 45 voices.
 - **Kokoro** — multi-speaker (~330 MB total), more expressive, heavier. 53 speakers.
+- **KittenTTS** *(v0.5.36, [#119](https://github.com/techempower-org/storyvox/issues/119))* — the lightest tier. ~24 MB shared across 8 en_US speakers. Designed for slow devices where Piper-high struggles; the "first chapter in 10 seconds" voice family.
 - **Azure HD** *(optional, BYOK)* — studio-grade cloud voices via Azure Cognitive Services. No local download. 20 voices including the new Dragon HD generative tier. Costs you Microsoft's published rate; storyvox doesn't bill you.
 
 Tap a voice to install it (or, for Azure, to select after key + region setup — see [Settings reference](Settings-reference#voice--playback)). Star the ones you like to surface them in the picker. The ★ Starred section floats at the top.
@@ -46,8 +49,16 @@ Now-Playing → moon icon. Pick a duration (15/30/45/60 min) or "End of chapter"
 
 ## Adding sources
 
-- **EPUB folder** — Settings → Library & Sync → EPUB → pick a folder via the Storage Access Framework. Storyvox parses each `.epub`'s `.opf` manifest into chapters.
+- **EPUB folder** — Settings → Plugins → EPUB → pick a folder via the Storage Access Framework. Storyvox parses each `.epub`'s `.opf` manifest into chapters.
 - **RSS feed** — Browse → RSS tab → paste a feed URL, or pick from the curated suggested-feeds list (managed in [storyvox-feeds](https://github.com/techempower-org/storyvox-feeds)).
+- **Telegram** — Settings → Plugins → Telegram → bot token. Invite the bot to a public channel; the channel becomes a fiction.
+- **Slack** — Settings → Plugins → Slack → workspace bot token (`xoxb-…`). Default OFF on fresh installs — workspaces are private and bot-token onboarding is high-friction.
+- **Matrix** — Settings → Plugins → Matrix → homeserver + access token. Federated rooms become fictions with same-sender message coalescing.
+- **Palace Project** — Settings → Plugins → Palace → pick a library from the OPDS catalog. Ships non-DRM titles only in v0.5.51; LCP DRM is deferred.
+
+## Cold launch performance
+
+v0.5.46 cut cold launch from **6.7 s to 0.8 s** on a Galaxy Tab A7 Lite — the combo is R8 minification, a Baseline Profile (regenerated on every tag push by `:baselineprofile`), and `isDebuggable=false` in release builds. The numbers are baked in; you don't need to flip a toggle.
 
 ## AI chat
 

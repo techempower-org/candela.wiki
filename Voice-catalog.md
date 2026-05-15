@@ -1,12 +1,13 @@
 # Voice catalog
 
-Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v0.4.83. **118 voices total** across three engines:
+Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v0.5.51. **126 voices total** across four engines (three local + one cloud):
 
-- **Piper** (in-process, local) — 45 voices, single-speaker, ~63–129 MB each.
+- **Piper** (in-process, local) — 45 voices, single-speaker, ~14–30 MB each.
 - **Kokoro** (in-process, local) — 53 voices in one ~330 MB multi-speaker model.
+- **KittenTTS** (in-process, local — shipped v0.5.36, [#119](https://github.com/techempower-org/storyvox/issues/119)) — 8 en_US speakers in one ~24 MB shared model. Lightest tier.
 - **Azure HD** (remote, BYOK) — 20 voices, no local download, billed by Microsoft to your key.
 
-The narrative version of this catalog lives at the website's [Voices page](https://techempower-org.github.io/storyvox/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
+The narrative version of this catalog lives at the website's [Voices page](https://storyvox.techempower.org/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
 
 ## How IDs are structured
 

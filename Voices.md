@@ -1,6 +1,6 @@
 # Voices
 
-storyvox ships **two local voice families** wrapped in [VoxSherpa-TTS](https://github.com/techempower-org/VoxSherpa-TTS) (an in-process neural-TTS engine that re-projects [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) plus the Piper and Kokoro wrappers into a single Android AAR — no second APK, no `TextToSpeech` framework, no engine-binding handshake), plus **one optional cloud backend**:
+storyvox ships **three local voice families** wrapped in [VoxSherpa-TTS](https://github.com/techempower-org/VoxSherpa-TTS) (an in-process neural-TTS engine that re-projects [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) plus the Piper, Kokoro, and KittenTTS wrappers into a single Android AAR — no second APK, no `TextToSpeech` framework, no engine-binding handshake), plus **one optional cloud backend**:
 
 ## Voice families
 
@@ -20,6 +20,14 @@ storyvox ships **two local voice families** wrapped in [VoxSherpa-TTS](https://g
 - **Best:** when you have a tablet or modern phone and want premium quality
 - **Count:** 53 speakers in catalog
 
+### KittenTTS *(local, in-process — shipped v0.5.36, [#119](https://github.com/techempower-org/storyvox/issues/119))*
+
+- **Size:** ~24 MB (shared model across 8 en_US speakers)
+- **Speakers:** 8 en_US speakers from one shared model
+- **Strength:** lightest tier — designed for slow devices where Piper-high struggles. The "first chapter in 10 seconds" voice family.
+- **Best:** entry-level Android phones, very-slow-CPU situations, "first install just wants to hear the thing read aloud"
+- **Count:** 8 speakers in catalog
+
 ### Azure HD *(cloud, BYOK)*
 
 - **Size:** zero — synthesis is remote
@@ -36,10 +44,11 @@ The flat reference of every voice lives at the [Voice catalog](Voice-catalog) wi
 
 ## Voice library UI
 
-Settings → Voice & Playback → "Voice library." Engine-grouped picker:
+**Settings → Voice library** (top-level entry post-v0.5.42, no longer nested inside Voice & Playback). Engine-grouped picker:
 
 - Piper section — alphabetical by voice name
 - Kokoro section — by speaker
+- KittenTTS section — 8 en_US speakers from one shared model
 - Azure HD section — only visible after key + region setup
 - ★ Starred — your favorites at the top, regardless of engine
 
@@ -49,9 +58,17 @@ Tap a voice to install (download + extract for local; just select for Azure). St
 
 Speed: 0.5×–4× (#194 widened from 2× cap). Pitch: ±20%. Both have **per-voice defaults** ([#195](https://github.com/techempower-org/storyvox/issues/195), shipped) — tweak speed/pitch on a voice and the values stick when you switch back to it.
 
-Punctuation cadence: a slider in Settings → Performance & Buffering controls how much extra silence to insert at sentence-terminal punctuation (`. , ? ! ; :`). Neural TTS engines rarely breathe at sentence boundaries; this slider compensates (#90 / #109). On Kokoro, the same slider also drives the model's `silence_scale` parameter for within-sentence pauses ([#196](https://github.com/techempower-org/storyvox/issues/196)) — one slider, two engines, consistent feel.
+**Per-voice lexicon override** ([#197](https://github.com/techempower-org/storyvox/issues/197), shipped) — long-press the brass voice-settings icon on the play screen → Advanced expander. IPA pronunciation dictionaries per voice for the names that always come out wrong. Entries persist across reinstalls when InstantDB sync is on.
+
+**Kokoro phonemizer-lang override** (shipped) — pin Kokoro to a specific language tag when the auto-detected one mispronounces proper nouns. Per-voice setting in the same Advanced expander.
+
+Punctuation cadence: a slider in Settings → Performance controls how much extra silence to insert at sentence-terminal punctuation (`. , ? ! ; :`). Neural TTS engines rarely breathe at sentence boundaries; this slider compensates (#90 / #109). On Kokoro, the same slider also drives the model's `silence_scale` parameter for within-sentence pauses ([#196](https://github.com/techempower-org/storyvox/issues/196)) — one slider, three engines, consistent feel.
 
 Buffer slider: how many sentences of PCM to render-ahead. Default 64; experimental zone unlocks up to 3000 chunks (#138). Higher = smoother on slow voices but eats RAM.
+
+## PCM cache (v0.5.47–v0.5.49)
+
+The full PCM-cache series shipped across the v0.5.47–v0.5.49 line: **streaming-tee** writes the synthesized PCM to disk while it plays; **cache-hit playback** replays from disk on subsequent listens without re-synthesizing; **background pre-render** warms the next chapter ahead of time; **Settings UI** in Settings → Performance lets you size the cache and choose eviction priority; **status icons** show per-chapter cache state in the chapter list. The result: slow voices are gapless on replay and warm-ahead reads end up free.
 
 ### Tier 3 multi-engine (Settings → Performance)
 

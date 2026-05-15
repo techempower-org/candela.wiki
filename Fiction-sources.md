@@ -1,21 +1,32 @@
 # Fiction sources
 
-storyvox has **twelve fiction backends** as of v0.5.22. Each can be toggled on/off independently in Settings → Library & Sync (#221). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
+storyvox has **twenty-one fiction backends** as of v0.5.51 (up from twelve at v0.5.22, seventeen at v0.5.38). Each can be toggled on/off independently in **Settings → Plugins** — the plugin manager iterates the registry automatically thanks to the `@SourcePlugin` annotation + `:core-plugin-ksp` KSP processor (v0.5.27). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
 
-| Source | Module | Status | Hosted by |
-|--------|--------|--------|-----------|
-| Royal Road | `:source-royalroad` | Shipped (v0.1.x) | royalroad.com |
-| GitHub | `:source-github` | Shipped (v0.4.x) | github.com |
-| Memory Palace | `:source-mempalace` | Shipped (v0.4.x) | you (LAN-only) |
-| RSS / Atom feeds | `:source-rss` | Shipped (v0.4.71+, [#236](https://github.com/techempower-org/storyvox/issues/236)) | any feed publisher |
-| Local EPUB folder | `:source-epub` | Shipped (v0.4.71+, [#235](https://github.com/techempower-org/storyvox/issues/235)) | your device |
-| Outline (self-hosted wiki) | `:source-outline` | Shipped (v0.4.78+, [#245](https://github.com/techempower-org/storyvox/issues/245)) | you (your Outline server) |
-| Project Gutenberg | `:source-gutenberg` | Shipped (v0.5.x, [#237](https://github.com/techempower-org/storyvox/issues/237)) | gutenberg.org / Gutendex |
-| Archive of Our Own | `:source-ao3` | Shipped (v0.5.x, [#381](https://github.com/techempower-org/storyvox/issues/381)) | archiveofourown.org |
-| Standard Ebooks | `:source-standard-ebooks` | Shipped (v0.5.x, [#375](https://github.com/techempower-org/storyvox/issues/375)) | standardebooks.org |
-| Wikipedia | `:source-wikipedia` | Shipped (v0.5.x, [#377](https://github.com/techempower-org/storyvox/issues/377)) | `<lang>.wikipedia.org` |
-| KVMR Community Radio | `:source-kvmr` | Shipped (v0.5.20, [#374](https://github.com/techempower-org/storyvox/issues/374)) | kvmr.org (live AAC stream) |
-| Notion | `:source-notion` | Shipped (v0.5.22+, [#233](https://github.com/techempower-org/storyvox/issues/233) + [#390](https://github.com/techempower-org/storyvox/issues/390)) | notion.so / your workspace |
+| Source | Module | Shipped | Hosted by |
+|--------|--------|---------|-----------|
+| Royal Road | `:source-royalroad` | v0.1.x | royalroad.com |
+| GitHub | `:source-github` | v0.4.x | github.com |
+| Memory Palace | `:source-mempalace` | v0.4.x | you (LAN-only) |
+| RSS / Atom feeds | `:source-rss` | v0.4.71+, [#236](https://github.com/techempower-org/storyvox/issues/236) | any feed publisher |
+| Local EPUB folder | `:source-epub` | v0.4.71+, [#235](https://github.com/techempower-org/storyvox/issues/235) | your device |
+| Outline (self-hosted wiki) | `:source-outline` | v0.4.78+, [#245](https://github.com/techempower-org/storyvox/issues/245) | you (your Outline server) |
+| Project Gutenberg | `:source-gutenberg` | v0.5.x, [#237](https://github.com/techempower-org/storyvox/issues/237) | gutenberg.org / Gutendex |
+| Archive of Our Own | `:source-ao3` | v0.5.x, [#381](https://github.com/techempower-org/storyvox/issues/381); auth PR1 v0.5.51 [#426](https://github.com/techempower-org/storyvox/issues/426) | archiveofourown.org |
+| Standard Ebooks | `:source-standard-ebooks` | v0.5.x, [#375](https://github.com/techempower-org/storyvox/issues/375) | standardebooks.org |
+| Wikipedia | `:source-wikipedia` | v0.5.x, [#377](https://github.com/techempower-org/storyvox/issues/377) | `<lang>.wikipedia.org` |
+| Wikisource | `:source-wikisource` | v0.5.x | `<lang>.wikisource.org` |
+| Radio | `:source-radio` (was `:source-kvmr` → renamed [#417](https://github.com/techempower-org/storyvox/issues/417)) | v0.5.20 + Radio Browser search | KVMR / Cap Public / KQED / KCSB / SomaFM + Radio Browser API (30k+ stations) |
+| Notion | `:source-notion` | v0.5.22+, [#233](https://github.com/techempower-org/storyvox/issues/233) + [#390](https://github.com/techempower-org/storyvox/issues/390); beautiful covers v0.5.51 [#514](https://github.com/techempower-org/storyvox/pull/514) | notion.so (defaults to TechEmpower's resource library) |
+| Hacker News | `:source-hackernews` | v0.5.x | news.ycombinator.com |
+| arXiv | `:source-arxiv` | v0.5.x | arxiv.org |
+| PLOS | `:source-plos` | v0.5.x | plos.org |
+| Discord | `:source-discord` | v0.5.x | discord.com |
+| **Telegram** | `:source-telegram` | **v0.5.51**, [#462](https://github.com/techempower-org/storyvox/issues/462) | telegram.org (public channels) |
+| **Palace Project** | `:source-palace` | **v0.5.51**, [#502](https://github.com/techempower-org/storyvox/issues/502) | thepalaceproject.org (OPDS catalog, non-DRM only) |
+| **Slack** | `:source-slack` | **v0.5.51**, [#454](https://github.com/techempower-org/storyvox/issues/454) | slack.com workspaces (bot-token auth) |
+| **Matrix** | `:source-matrix` | **v0.5.51**, [#457](https://github.com/techempower-org/storyvox/issues/457) | federated (matrix.org, kde.org, FOSDEM, self-hosted Synapse / Dendrite / Conduit) |
+
+Plus the **Readability catch-all** (`:source-readability`, [#472](https://github.com/techempower-org/storyvox/issues/472)) — always-on, lowest-confidence match (0.1). Any HTTP(S) URL not otherwise claimed by one of the 21 specialized backends produces a single-chapter "article" fiction via Readability4J. *No URL is a dead-end.*
 
 ## Royal Road
 
@@ -100,34 +111,55 @@ The 70,000+ public-domain book catalog. Storyvox queries the [Gutendex](https://
 
 First non-fiction long-form backend. Each article is one fiction; each top-level `<h2>` section is one chapter (chapter 0 = "Introduction"). The Wikipedia REST API at `<lang>.wikipedia.org` drives both discovery (featured + most-read for Popular, opensearch for Search) and content. Language code is configurable per-user in Settings.
 
-## KVMR Community Radio
+## Radio (KVMR / SomaFM / Radio Browser)
 
-First audio-stream backend. KVMR is the community radio station for Nevada City, California. The source surfaces one fiction with one chapter ("Live") whose `audioUrl` points at KVMR's public AAC stream; playback bypasses the TTS pipeline and routes through Media3 / ExoPlayer directly. Pattern generalizes to any future radio-stream backend (#373 architecture seam).
+The audio-stream backend. Started as `:source-kvmr` and was generalized to `:source-radio` in [#417](https://github.com/techempower-org/storyvox/issues/417) — the rename ships with a one-cycle `SourceIds.KVMR` alias so persisted fictions keep working. Five curated stations (KVMR 89.3 Nevada City, Cap Public Radio, KQED 88.5, KCSB 91.9, SomaFM Groove Salad) plus **Radio Browser API** search across 30,000+ stations worldwide. Each "fiction" surfaces with one chapter ("Live") whose `audioUrl` is a public stream; playback bypasses the TTS pipeline and routes through Media3 / ExoPlayer directly.
 
 ## Notion
 
-Treat any [Notion](https://www.notion.so) database as a fiction catalog. Each page in the database becomes one fiction; pages split into chapters on every `heading_1` boundary (chapter 0 = "Introduction" — the lead paragraph cluster before the first heading_1).
+Treat any [Notion](https://www.notion.so) page or database as a fiction catalog. Pages (or rows in a database) become fictions; each fiction splits into chapters on every `heading_1` boundary (chapter 0 = "Introduction" — the lead paragraph cluster before the first heading_1).
 
-**Default database:** the bundled default points at the **techempower.org content database** ([#390](https://github.com/techempower-org/storyvox/issues/390)) — fresh installs land pre-configured for TechEmpower content. Existing users with a different stored value keep it.
+**Default root:** the bundled default points at the **techempower.org content page** — Guides, Resources, About, Donate, plus ~80 free-tech resource entries ([#390](https://github.com/techempower-org/storyvox/issues/390)). Fresh installs land pre-configured. Existing users with a different stored value keep it. Note: TechEmpower's root is a **page** (anonymous reader walks the page hierarchy via the unofficial Notion API) — the page-vs-database distinction matters if you're wiring a new root yourself.
 
-**Setup:** Settings → Library & Sync → Notion:
-- **Database ID** — paste from your Notion database URL (the 32-character hex string, with or without hyphens).
-- **Integration token** — create at [notion.so/my-integrations](https://www.notion.so/my-integrations), then share your database with the integration. Stored encrypted; never displayed.
+**Beautiful covers (v0.5.51, [#514](https://github.com/techempower-org/storyvox/pull/514)):** the Notion reader now renders proper page covers; for pages without a cover the source falls back to the first body image; if neither exists, a brass-edged synthetic `BrandedCoverTile` uses a Library Nocturne palette so the catalog grid never looks broken.
+
+**Setup:** Settings → Plugins → Notion:
+- **Root page ID or Database ID** — paste from the URL (32-character hex, with or without hyphens).
+- **Integration token** — create at [notion.so/my-integrations](https://www.notion.so/my-integrations), then share your root with the integration. Stored encrypted; never displayed.
 
 **Caveats:**
 - Notion's REST API requires authentication on every call — there is no anonymous tier and "public share" pages don't have a REST surface. The toggle defaults ON but the source returns AuthRequired until you paste a token.
-- Property mapping: storyvox finds the database's mandatory **title** property by type (not by name — title properties can be named anything). Description tries `Description` / `Summary` / `Abstract` then falls back to any rich_text property. Author tries `Author` / `By` / etc. Tags pull from any `Tags` / `Categories` / `Topics` multi-select.
+- Property mapping (databases only): storyvox finds the database's mandatory **title** property by type (not by name). Description tries `Description` / `Summary` / `Abstract` then falls back to any rich_text property. Author tries `Author` / `By`. Tags pull from any `Tags` / `Categories` / `Topics` multi-select.
+
+## Telegram
+
+Public Telegram channels as fictions ([#462](https://github.com/techempower-org/storyvox/issues/462), v0.5.51). Architectural twin to Discord but simpler — no threads, no servers, no search. Invite the bot to a public channel; the channel becomes a fiction, each message becomes a chapter.
+
+**Setup:** Settings → Plugins → Telegram → bot token (`123456:ABC-DEF…` from [@BotFather](https://t.me/botfather)).
+
+## Palace Project
+
+The first **library-borrowing** backend ([#502](https://github.com/techempower-org/storyvox/issues/502), v0.5.51) — OPDS catalog walker for the Palace Project's free library titles. Ships non-DRM titles only in this PR; LCP DRM is explicitly deferred. Libby + Hoopla follow-ups defer to their own PRs.
+
+## Slack
+
+Slack channels as fictions via the Web API ([#454](https://github.com/techempower-org/storyvox/issues/454), v0.5.51). Channels become fictions, messages become chapters with cursor-based pagination. Bot-token auth (`xoxb-…`).
+
+**Default OFF** on fresh installs because workspaces are private and bot-token onboarding is high-friction. Settings → Plugins → Slack to opt in.
+
+## Matrix
+
+Federated Matrix rooms as fictions via the Client-Server API ([#457](https://github.com/techempower-org/storyvox/issues/457), v0.5.51). Works against matrix.org, kde.org, fosdem.org, or any self-hosted Synapse / Dendrite / Conduit server. Room = fiction, message = chapter (with same-sender coalescing so a thread of small messages from one author reads as a single chapter).
+
+**Default OFF** on fresh installs. The Settings → Plugins screen surfaces it; bot-token / access-token onboarding gates content visibility.
 
 ## Adding a backend
 
-The plumbing for arbitrary backends (Hilt multibinding, on/off toggle, settings UI) was generalized in #221A. New sources only need:
+Since the v0.5.27 plugin-seam refactor, adding a new fiction backend is **~4 touchpoints** (down from ~17 pre-Phase-2):
 
-1. A Gradle module declaring an `android.library` + Hilt + kotlinx-serialization (if HTTP).
-2. A `FictionSource` implementation.
-3. A `@StringKey @IntoMap` binding in a DI module.
-4. An entry in `SourceIds` (in `:core-data`).
-5. A `BrowseSourceKey` enum value (in `:feature`).
-6. A toggle field + key on `UiSettings` and `SettingsRepositoryUiImpl`.
-7. A switch row in `SettingsScreen.kt`.
+1. Add a Gradle module declaring an `android.library` + Hilt + kotlinx-serialization (if HTTP).
+2. Implement `FictionSource` from `:core-data`.
+3. Annotate the implementation with `@SourcePlugin` — the `:core-plugin-ksp` KSP processor emits the Hilt `@IntoSet` factory at compile time. **No manual Hilt module needed.**
+4. Optional: add a settings adapter if your backend needs config (token, host, etc.).
 
-The Notion source (`:source-notion`) is the most recent template; `:source-wikipedia` is a similar shape for HTTP-backed sources. See the [Building from source](Building-from-source) page for the dev-setup details.
+The Plugin manager in **Settings → Plugins** iterates the registry and auto-surfaces a card with an on/off toggle and details modal. The Telegram, Palace, Slack, and Matrix backends in v0.5.51 are recent templates; for HTTP-backed shape see `:source-wikipedia` or `:source-notion`. See the [Building from source](Building-from-source) page for dev-setup details.
