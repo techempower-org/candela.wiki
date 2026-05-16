@@ -1,6 +1,6 @@
 # storyvox wiki
 
-_Current version: v0.5.58_
+_Current version: v0.5.59_
 _Current version: v0.5.51 — Luminous Quartz_
 
 **storyvox is [TechEmpower](https://techempower.org)'s accessible resource app.**
