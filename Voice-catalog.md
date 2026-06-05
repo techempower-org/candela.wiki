@@ -4,10 +4,10 @@ Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v0.5.51. 
 
 - **Piper** (in-process, local) — 45 voices, single-speaker, ~14–30 MB each.
 - **Kokoro** (in-process, local) — 53 voices in one ~330 MB multi-speaker model.
-- **KittenTTS** (in-process, local — shipped v0.5.36, [#119](https://github.com/techempower-org/storyvox/issues/119)) — 8 en_US speakers in one ~24 MB shared model. Lightest tier.
+- **KittenTTS** (in-process, local — shipped v0.5.36, [#119](https://github.com/techempower-org/candela/issues/119)) — 8 en_US speakers in one ~24 MB shared model. Lightest tier.
 - **Azure HD** (remote, BYOK) — 20 voices, no local download, billed by Microsoft to your key.
 
-The narrative version of this catalog lives at the website's [Voices page](https://storyvox.techempower.org/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
+The narrative version of this catalog lives at the website's [Voices page](https://candela.techempower.org/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
 
 ## How IDs are structured
 
@@ -143,7 +143,7 @@ Multi-speaker model from [hexgrad/kokoro](https://github.com/hexgrad/kokoro). On
 
 ## Azure HD (20 voices, BYOK)
 
-[Azure Cognitive Services HD voices](https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech). Bring your own key + region (default region: `eastus`). storyvox does not bill you — Azure does, at the rate published in your subscription. Catalog rate-card stored in `VoiceCost.centsPer1MChars` is **3000** (~$30 / 1M characters); update there if Microsoft's pricing changes.
+[Azure Cognitive Services HD voices](https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech). Bring your own key + region (default region: `eastus`). Candela does not bill you — Azure does, at the rate published in your subscription. Catalog rate-card stored in `VoiceCost.centsPer1MChars` is **3000** (~$30 / 1M characters); update there if Microsoft's pricing changes.
 
 ### Dragon HD — Azure's 2025 generative tier (4)
 

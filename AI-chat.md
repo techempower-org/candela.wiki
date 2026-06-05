@@ -1,6 +1,6 @@
 # AI chat
 
-storyvox has a per-fiction chat surface that lets you ask questions about what you're reading. Built on a multi-provider LLM router so you can pick whichever backend you trust with your reading.
+Candela has a per-fiction chat surface that lets you ask questions about what you're reading. Built on a multi-provider LLM router so you can pick whichever backend you trust with your reading.
 
 ## Providers
 
@@ -45,16 +45,16 @@ Long-press a word in the reader → context menu → "Ask AI about …". Opens c
 
 ## Recap aloud
 
-The chapter recap modal generates a recap via the active LLM, and offers a "Read aloud" button that synthesizes the recap through the storyvox TTS pipeline (same engine, same voice). Hit pause to stop the recap mid-stream.
+The chapter recap modal generates a recap via the active LLM, and offers a "Read aloud" button that synthesizes the recap through the Candela TTS pipeline (same engine, same voice). Hit pause to stop the recap mid-stream.
 
 ## Sessions
 
-Past chats live in `LlmSessionRepository`. The Sessions surface (Settings → AI → Sessions) shipped in v0.4.55+ ([#218](https://github.com/techempower-org/storyvox/issues/218)) — review history, delete sessions, jump back into one.
+Past chats live in `LlmSessionRepository`. The Sessions surface (Settings → AI → Sessions) shipped in v0.4.55+ ([#218](https://github.com/techempower-org/candela/issues/218)) — review history, delete sessions, jump back into one.
 
 ## Read-aloud per turn
 
-Every assistant turn in chat has a small **Read aloud** button next to it ([#214](https://github.com/techempower-org/storyvox/issues/214)). Tapping it routes the turn through the same TTS pipeline as chapter playback — same engine, same selected voice, same per-voice speed/pitch. Useful for the long-recap quick action, or for anything you'd rather hear than read.
+Every assistant turn in chat has a small **Read aloud** button next to it ([#214](https://github.com/techempower-org/candela/issues/214)). Tapping it routes the turn through the same TTS pipeline as chapter playback — same engine, same selected voice, same per-voice speed/pitch. Useful for the long-recap quick action, or for anything you'd rather hear than read.
 
 ## Privacy
 
-storyvox doesn't proxy your traffic. API keys are stored locally in DataStore. When you chat with Claude, your turn goes from your phone directly to api.anthropic.com — no relay. The "Forget all AI settings" button in Settings → AI wipes keys and history.
+Candela doesn't proxy your traffic. API keys are stored locally in DataStore. When you chat with Claude, your turn goes from your phone directly to api.anthropic.com — no relay. The "Forget all AI settings" button in Settings → AI wipes keys and history.

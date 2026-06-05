@@ -10,8 +10,8 @@
 ## Clone + build
 
 ```bash
-git clone https://github.com/techempower-org/storyvox.git
-cd storyvox
+git clone https://github.com/techempower-org/candela.git
+cd candela
 ./gradlew :app:assembleDebug
 ```
 
@@ -40,7 +40,7 @@ adb shell monkey -p in.jphe.storyvox -c android.intent.category.LAUNCHER 1
 
 The debug keystore is committed (`app/storyvox-debug.keystore`, password "android"). Every build uses this cert so sideload upgrades land cleanly. Pre-release distribution is sideload-only via GitHub Releases — the security trade-off is documented in `app/build.gradle.kts`.
 
-For Play Store distribution, swap to a CI-secret-stored release keystore; tracked at [#16](https://github.com/techempower-org/storyvox/issues/16).
+For Play Store distribution, swap to a CI-secret-stored release keystore; tracked at [#16](https://github.com/techempower-org/candela/issues/16).
 
 ## CI
 

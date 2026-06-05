@@ -1,6 +1,6 @@
 # Architecture
 
-storyvox is a multi-module Gradle project — **thirty-four modules** as of v0.5.51 (up from 13 at v0.4.83, 29 at v0.5.38). Modules in rough dependency order:
+Candela is a multi-module Gradle project — **thirty-four modules** as of v0.5.51 (up from 13 at v0.4.83, 29 at v0.5.38). Modules in rough dependency order:
 
 ## Module graph
 
@@ -101,7 +101,7 @@ LLM router — `LlmRepository.chat(provider, model, messages)` returns a Flow of
 
 ## Realm sigil
 
-Every project under `~/Projects/` uses [realm-sigil](https://github.com/jphein/realm-sigil) for unified versioning. storyvox carries the `fantasy` realm. The version string + git hash + dirty flag + build timestamp are baked at configure-time via `BuildConfig`. Settings → About surfaces them.
+Every project under `~/Projects/` uses [realm-sigil](https://github.com/jphein/realm-sigil) for unified versioning. Candela carries the `fantasy` realm. The version string + git hash + dirty flag + build timestamp are baked at configure-time via `BuildConfig`. Settings → About surfaces them.
 
 ## Testing
 

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The questions that actually come up. If your problem isn't here, file an [issue](https://github.com/techempower-org/storyvox/issues/new) — chances are someone else hit the same thing.
+The questions that actually come up. If your problem isn't here, file an [issue](https://github.com/techempower-org/candela/issues/new) — chances are someone else hit the same thing.
 
 ## Sideload install
 
@@ -19,14 +19,14 @@ You only do this once per source app.
 
 Two cases to know:
 
-1. **Pre-`v0.4.15` debug build → `v0.4.15+` build.** The signing fingerprint changed when we checked in a stable debug keystore ([#15](https://github.com/techempower-org/storyvox/pull/15)). Uninstall the old debug build once, then install the new one. Library, voices, and progress are not preserved across this one-time migration.
+1. **Pre-`v0.4.15` debug build → `v0.4.15+` build.** The signing fingerprint changed when we checked in a stable debug keystore ([#15](https://github.com/techempower-org/candela/pull/15)). Uninstall the old debug build once, then install the new one. Library, voices, and progress are not preserved across this one-time migration.
 2. **Release build → debug build (or vice versa).** Different signing certificates. Uninstall the other one first.
 
 From `v0.4.15` onward, debug-to-debug upgrades and release-to-release upgrades work in place.
 
 ### "Parse error" on install
 
-The APK download was incomplete or corrupted. Re-download from the [Releases page](https://github.com/techempower-org/storyvox/releases) — verify the file size matches the GitHub asset size before opening.
+The APK download was incomplete or corrupted. Re-download from the [Releases page](https://github.com/techempower-org/candela/releases) — verify the file size matches the GitHub asset size before opening.
 
 ## First-launch voice picker
 
@@ -41,7 +41,7 @@ If it still hangs, **Settings → Voice library → long-press the voice → Del
 
 ### "Voice download failed: HTTP 404"
 
-You're probably on an outdated app build whose `VoiceCatalog.kt` references voices that have been replaced or removed in `voices-v2`. Update to the latest [release](https://github.com/techempower-org/storyvox/releases) — the catalog is compiled into the APK, so app updates pick up catalog changes.
+You're probably on an outdated app build whose `VoiceCatalog.kt` references voices that have been replaced or removed in `voices-v2`. Update to the latest [release](https://github.com/techempower-org/candela/releases) — the catalog is compiled into the APK, so app updates pick up catalog changes.
 
 ## Playback
 
@@ -55,11 +55,11 @@ Symptoms: the audio pauses mid-chapter, refills, resumes. The PCM cache is doing
 
 ### Audio is fuzzy / distorted
 
-If you've been on storyvox since v0.4.x and never re-downloaded voices, the old `voices-v1` INT8-quantized models may still be on disk. **Settings → Voice library → long-press → Delete**, then re-download — the app pulls fp32 weights from `voices-v2`.
+If you've been on Candela since v0.4.x and never re-downloaded voices, the old `voices-v1` INT8-quantized models may still be on disk. **Settings → Voice library → long-press → Delete**, then re-download — the app pulls fp32 weights from `voices-v2`.
 
 ### Playback stops when I lock the screen
 
-**Settings → Account → Storyvox notification permission** must be granted. The lock-screen tile is what keeps the playback service foregrounded; without the notification permission, Android kills the service when the screen locks.
+**Settings → Account → Candela notification permission** must be granted. The lock-screen tile is what keeps the playback service foregrounded; without the notification permission, Android kills the service when the screen locks.
 
 ### "Resume" auto-played at me when I just wanted to read
 
@@ -81,21 +81,21 @@ In **Settings → Voice & Playback → Azure**, the most common causes:
 
 ### "Azure voice fell back to local"
 
-Expected behavior — when Azure errors mid-chapter, storyvox falls back to your selected local voice for the rest of the chapter so playback doesn't stop. Watch for transient HTTP 429 (rate limit) or 5xx errors; the engine retries before falling back. If it falls back every chapter, your subscription tier may not support the voice you picked (Dragon HD is on a separate tier from HD Neural).
+Expected behavior — when Azure errors mid-chapter, Candela falls back to your selected local voice for the rest of the chapter so playback doesn't stop. Watch for transient HTTP 429 (rate limit) or 5xx errors; the engine retries before falling back. If it falls back every chapter, your subscription tier may not support the voice you picked (Dragon HD is on a separate tier from HD Neural).
 
 ### My Azure bill is higher than expected
 
-storyvox shows a per-chapter cost estimate before each Azure-narrated chapter starts (under the play button). The figure uses the `VoiceCost.centsPer1MChars = 3000` constant in `VoiceCatalog.kt`, which is Azure's standard rate as of late 2025. If Azure has raised pricing on your tier, that constant will lag — file an issue and we'll bump it. The actual bill is whatever Azure charges; storyvox doesn't see your billing.
+Candela shows a per-chapter cost estimate before each Azure-narrated chapter starts (under the play button). The figure uses the `VoiceCost.centsPer1MChars = 3000` constant in `VoiceCatalog.kt`, which is Azure's standard rate as of late 2025. If Azure has raised pricing on your tier, that constant will lag — file an issue and we'll bump it. The actual bill is whatever Azure charges; Candela doesn't see your billing.
 
 ## GitHub OAuth (Device Flow)
 
 ### The Device Flow code expires before I can paste it
 
-Codes from `https://github.com/login/device` are valid for 15 minutes. If you exceed that, hit **Cancel → Try again** in the storyvox sign-in flow to get a fresh code.
+Codes from `https://github.com/login/device` are valid for 15 minutes. If you exceed that, hit **Cancel → Try again** in the Candela sign-in flow to get a fresh code.
 
 ### "Insufficient scope" when accessing private repos
 
-Private-repo access is opt-in. **Settings → Plugins → GitHub → Allow private repos** must be on, AND your initial OAuth grant has to include the `repo` scope. If you opted out of private repos at first sign-in, sign out and back in — storyvox will re-request consent with the wider scope.
+Private-repo access is opt-in. **Settings → Plugins → GitHub → Allow private repos** must be on, AND your initial OAuth grant has to include the `repo` scope. If you opted out of private repos at first sign-in, sign out and back in — Candela will re-request consent with the wider scope.
 
 ### "My Repos" is empty after signing in
 
@@ -118,15 +118,15 @@ Royal Road, GitHub Search, RSS, Outline, and MemPalace tabs all use infinite scr
 
 ### "No EPUB folder selected"
 
-**Settings → Plugins → EPUB** prompts for a folder via the Storage Access Framework. Pick a folder that contains `.epub` files (not the EPUBs themselves — a folder of them). Storyvox parses each EPUB's `.opf` manifest to extract chapters.
+**Settings → Plugins → EPUB** prompts for a folder via the Storage Access Framework. Pick a folder that contains `.epub` files (not the EPUBs themselves — a folder of them). Candela parses each EPUB's `.opf` manifest to extract chapters.
 
 ### RSS feed shows up but plays the same chapter every time
 
-This was a real bug ([fix in 7904232](https://github.com/techempower-org/storyvox/commit/7904232)). Update to v0.4.71 or newer — the chapter routing was being short-circuited on duplicate-keyed feed items.
+This was a real bug ([fix in 7904232](https://github.com/techempower-org/candela/commit/7904232)). Update to v0.4.71 or newer — the chapter routing was being short-circuited on duplicate-keyed feed items.
 
 ### Outline collection 404s
 
-Outline self-hosts; storyvox needs your Outline server's URL + an API token from your Outline user settings. **Settings → Plugins → Outline → URL** must include the protocol (`https://outline.example.com`).
+Outline self-hosts; Candela needs your Outline server's URL + an API token from your Outline user settings. **Settings → Plugins → Outline → URL** must include the protocol (`https://outline.example.com`).
 
 ### Notion "Set up Notion in Settings" banner
 
@@ -138,7 +138,7 @@ v0.5.51 added these four backends (Telegram, Palace Project, Slack, Matrix) as d
 
 ### MemPalace shows "Daemon offline"
 
-MemPalace is LAN-only by design. Storyvox connects to your palace daemon's HTTP API; both phone and palace must be on the same network. If the daemon is reachable from a desktop browser but not from storyvox, check **Settings → Plugins → Memory Palace → Daemon URL** — it has to be the IP your phone can reach (often `http://<host>.local:<port>` or `http://10.x.x.x:<port>`).
+MemPalace is LAN-only by design. Candela connects to your palace daemon's HTTP API; both phone and palace must be on the same network. If the daemon is reachable from a desktop browser but not from Candela, check **Settings → Plugins → Memory Palace → Daemon URL** — it has to be the IP your phone can reach (often `http://<host>.local:<port>` or `http://10.x.x.x:<port>`).
 
 ## Wear OS
 
@@ -150,6 +150,6 @@ Wear OS support is **experimental**. The `:wear` module builds and pairs via `pl
 
 If your problem isn't here:
 
-1. Search [open issues](https://github.com/techempower-org/storyvox/issues).
-2. Search [closed issues](https://github.com/techempower-org/storyvox/issues?q=is%3Aissue+is%3Aclosed) — most users' problems are reproductions of something we already fixed.
+1. Search [open issues](https://github.com/techempower-org/candela/issues).
+2. Search [closed issues](https://github.com/techempower-org/candela/issues?q=is%3Aissue+is%3Aclosed) — most users' problems are reproductions of something we already fixed.
 3. File a new one with: device model, Android version, app version (Settings → About), and what you did right before the problem.
