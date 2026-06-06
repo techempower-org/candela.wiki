@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `76701ad`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `8356fc7`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,20 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.1.1] -- 2026-06-06
+
+**The candle, lit.** A small follow-up to the v1.1.0 wave — a hidden flourish of magic, plus three correctness fixes.
+
+### Added
+- **Milestone magic & easter eggs** — a one-time *"Candela 1.1 — read it your way"* candle-**ignite** celebration on the first launch of a v1.1.x build (the flame draws to life, a warm glow blooms, light-motes rise, and the sound-wave arcs pulse outward as rings of light), with a calm static fallback under reduced-motion. Plus a **hidden candle egg** — tap the empty-library sigil seven times and the flame lights, sheds a few motes, and whispers *"Candela — the SI unit of luminous intensity."* And a **book-completion streak** that lights the same rising-mote celebration on your 1st / 5th / 10th / 25th finished book. All three run on one shared `LightMotes` animation, which also upgrades the chapter-complete celebration to the same luminous language.
+
+### Fixed
+- **#1082** **Royal Road "new chapters" count** — follow-only sources reported the entire un-downloaded backlog (e.g. "65 new chapters") on every poll instead of the genuinely new ones. New-chapter notifications now report the true delta since the last check, and following a fiction no longer announces its whole back-catalog as "new." (The poll worker counted `NOT_DOWNLOADED` chapters, which for subscribe-mode follows never clears.)
+- **#1085** **Restored `:app` unit-test compilation** — a required `pdfConfig` constructor parameter added in the PDF-import work (#996) was never threaded into the 16 `SettingsRepository*Test` fixtures, so the `:app` unit-test source set hadn't compiled (the required CI gate builds the release APK, which skips the test source set, so it slipped through). 202 tests green again.
+
+### Changed
+- **Release APK naming** — the published release artifact is now `candela-v*.apk` (was `storyvox-v*.apk`), the rebrand reaching the build outputs (both the local AGP rename and the CI publish step).
 
 ## [1.1.0] -- 2026-06-05
 
