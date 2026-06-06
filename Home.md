@@ -1,7 +1,6 @@
 # Candela wiki
 
-_Current version: v1.0.2_
-
+_Current version: v1.1.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
