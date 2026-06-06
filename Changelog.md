@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `77a6b1c`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `fe75571`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,9 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+### Added
+- **#1003** **Make your own audiobook** — turn your own text into a saved, shareable audiobook, entirely offline. A new "Make your own audiobook" entry on the Library **+** menu takes pasted/typed text → auto-chapterizes it → narrates it with a downloaded neural voice → exports a **chaptered `.m4b`** (chapter markers + title/author/cover metadata) you can play in Candela and share via the Android share sheet / Save-As (SAF). The same export is available from any library book via Fiction detail → **Export as audiobook…**. The render runs in a background WorkManager job with a progress notification. New `:source-audiobook-writer` module holds the (unit-tested) chapterizer, Nero `chpl` chapter atom + iTunes metadata box builders, and the in-place `moov`/`udta` injector; `:core-playback` adds the AAC `MediaMuxer` encoder, the synthesizer, and the export use case + worker.
 
 ## [1.0.3] -- 2026-05-29
 
