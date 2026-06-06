@@ -1,0 +1,65 @@
+<!-- AUTO-GENERATED FROM settings.gradle.kts BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
+_Synced from [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts) @ `77a6b1c`. Edit there, not here._
+
+# Modules
+
+Candela is a multi-module Gradle project — **34 modules** as declared in [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts). This page is generated; the source file is canonical. See [Architecture](Architecture) for the dependency graph and module roles.
+
+## Application
+
+| Module |
+|--------|
+| `:app` |
+
+## Feature
+
+| Module |
+|--------|
+| `:feature` |
+| `:wear` |
+
+## Core
+
+| Module |
+|--------|
+| `:core-data` |
+| `:core-llm` |
+| `:core-playback` |
+| `:core-sync` |
+| `:core-ui` |
+
+## Fiction sources
+
+| Module |
+|--------|
+| `:source-ao3` |
+| `:source-arxiv` |
+| `:source-azure` |
+| `:source-discord` |
+| `:source-epub` |
+| `:source-epub-writer` |
+| `:source-github` |
+| `:source-gutenberg` |
+| `:source-hackernews` |
+| `:source-matrix` |
+| `:source-mempalace` |
+| `:source-notion` |
+| `:source-outline` |
+| `:source-palace` |
+| `:source-plos` |
+| `:source-radio` |
+| `:source-readability` |
+| `:source-royalroad` |
+| `:source-rss` |
+| `:source-slack` |
+| `:source-standard-ebooks` |
+| `:source-telegram` |
+| `:source-wikipedia` |
+| `:source-wikisource` |
+
+## Build / tooling
+
+| Module |
+|--------|
+| `:baselineprofile` |
+| `:core-plugin-ksp` |
