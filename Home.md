@@ -6,7 +6,7 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 
 **Under the hood:** twenty-one fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, self-hosted Outline wikis, Memory Palace, Project Gutenberg, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v0.5.51 — Luminous Quartz](https://github.com/techempower-org/candela/releases/tag/v0.5.51) — six-parallel-agent bundle: TechEmpower-as-default (Library brass hero + dedicated TechEmpower Home + Discord peer support + dial 211), four new fiction backends (Telegram #462, Palace Project #502, Slack #454, Matrix #457), home-screen widget with Continue Listening + Play/Pause, beautiful Notion covers with body-image fallback and brass-edged synthetic tiles, AO3 auth PR1.
+📦 **Latest release:** [v1.1.3 — Mark the page](https://github.com/techempower-org/candela/releases/tag/v1.1.3) — In-reader text highlighting.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -24,13 +24,14 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Building from source](Building-from-source)** — Toolchain, gradle, signing
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
-## What's new in v0.5.51
+<!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
+## What's new in v1.1.3
 
-- **TechEmpower-as-default** — Library leads with a brass TechEmpower hero card; tap to reach the dedicated TechEmpower Home with Discord peer support, dial-211 shortcut, library browse, and About.
-- **Four new fiction backends** — Telegram channels, Palace Project free-library titles (OPDS, non-DRM only this PR), Slack channels, federated Matrix rooms. All bind via the `@SourcePlugin` + KSP seam.
-- **Home-screen widget** — `NowPlayingWidgetProvider` with Continue Listening + Play/Pause on Android home/lock surfaces.
-- **Beautiful Notion covers** ([#514](https://github.com/techempower-org/candela/pull/514)) — body-image fallback + brass-edged synthetic `BrandedCoverTile` for Notion pages without explicit covers. TechEmpower's resource library renders cleanly now.
-- **AO3 auth PR1** ([#426](https://github.com/techempower-org/candela/issues/426)) — auth surface scaffolding; PR2 wires the WebView login.
+**Mark the page.** In-reader text highlighting.
+
+- **In-reader highlights.** Long-press to select text in the reader, pick a color, and (optionally) attach a note — highlights persist and sync, and tapping a saved highlight lets you edit or remove it. (#1079 / #1088)
+- The select→highlight gesture is verified by an on-device instrumented Compose test (`HighlightGestureTest`) alongside the 13 offset-mapping unit tests — a deterministic regression guard for the selection path.
+<!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
 
