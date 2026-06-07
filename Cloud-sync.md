@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/sync.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `0c39d23`. Edit there, not here._
+_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `572cf9e`. Edit there, not here._
 
 # Cloud sync (InstantDB)
 
@@ -180,7 +180,7 @@ One-time, in [the InstantDB dashboard](https://www.instantdb.com):
 
 1. Create an account (magic-link, no password to remember).
 2. Create a new app. Note the **App ID** (UUID-shaped).
-3. In the storyvox repo's `local.properties` (gitignored), add:
+3. In the Candela repo's `local.properties` (gitignored), add:
    ```
    INSTANTDB_APP_ID=00000000-0000-0000-0000-000000000000
    ```
