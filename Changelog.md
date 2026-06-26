@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `572cf9e`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `18a67b1`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,18 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.1.4] -- 2026-06-26
+
+**Sleep when you sleep.** Auto-engage the sleep timer when your phone enters Bedtime mode, plus a milestone badge fix.
+
+### Added
+
+- **Bedtime auto-sleep.** When your phone enters Sleep / Bedtime mode (Samsung Modes & Routines, Android Digital Wellbeing, or manual DND), Candela automatically arms the sleep timer at your last-used shake-extend duration. Toggle in Settings → Voice & Playback. (#1110)
+
+### Fixed
+
+- **Milestone badge** in Settings → About now shows "v1 milestone" instead of the hardcoded "0.5.00 milestone". (#1110)
 
 ## [1.1.3] -- 2026-06-07
 
