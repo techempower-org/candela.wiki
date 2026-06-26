@@ -4,7 +4,7 @@ _Current version: v1.1.5_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
-**Under the hood:** twenty-one fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, self-hosted Outline wikis, Memory Palace, Project Gutenberg, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
+**Under the hood:** twenty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
 📦 **Latest release:** [v1.1.5 — Voices, gears, and polish](https://github.com/techempower-org/candela/releases/tag/v1.1.5) — KittenTTS v0.8 voices, gzip downloads, AGP 9 migration, inbox fix, and accessibility improvements across the board.
 
@@ -15,12 +15,12 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 ## Pages
 
 - **[Getting started](Getting-started)** — Install, sign-in, first listen
-- **[Fiction sources](Fiction-sources)** — All twenty-one backends and their setup paths
+- **[Fiction sources](Fiction-sources)** — All twenty-five backends and their setup paths
 - **[AI chat](AI-chat)** — Seven providers, grounding, recaps, sessions
 - **[Voices](Voices)** — Piper, Kokoro, KittenTTS, Azure HD, voice library
 - **[Voice catalog](Voice-catalog)** — Flat reference of all catalog entries
 - **[Settings reference](Settings-reference)** — Every knob explained
-- **[Architecture](Architecture)** — Thirty-four modules, plugin seam, data flow
+- **[Architecture](Architecture)** — Thirty-eight modules, plugin seam, data flow
 - **[Building from source](Building-from-source)** — Toolchain, gradle, signing
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
