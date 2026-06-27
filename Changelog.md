@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `7f20a48`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `0ccf10e`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.2.1] -- 2026-06-27
+
+Hotfix: radio and LibriVox audio streams now play immediately instead of showing a permanent "Retry" error.
+
+### Fixed
+
+- **Audio chapter race condition.** Radio and LibriVox chapters now carry their stream URL from creation time via `ChapterInfo.audioUrl`, eliminating the race between `ChapterDownloadWorker.setBody()` and `EnginePlayer.loadAndPlay()` that caused permanent "Chapter not ready" errors. (#1221 / #1222)
 
 ## [1.2.0] -- 2026-06-27
 
