@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `b44892e`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `e98fea0`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.2.3] -- 2026-06-27
+
+Supertonic 3 voices are now visible in the voice catalog.
+
+### Fixed
+
+- **Supertonic 3 voices enabled.** The `SUPERTONIC_ENABLED` gate was never flipped when the engine landed in v1.2.0 — Supertonic voices now appear in Settings > Voices. (#1236 / #1237)
 
 ## [1.2.2] -- 2026-06-27
 
