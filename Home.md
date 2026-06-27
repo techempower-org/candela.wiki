@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.1.5_
+_Current version: v1.2.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.1.5 — Voices, gears, and polish](https://github.com/techempower-org/candela/releases/tag/v1.1.5) — KittenTTS v0.8 voices, gzip downloads, AGP 9 migration, inbox fix, and accessibility improvements across the board.
+📦 **Latest release:** [v1.2.0 — Play Store ready](https://github.com/techempower-org/candela/releases/tag/v1.2.0) — Supertonic 3 TTS engine, collapsing headers, chapter previews, DND sleep timer, and Play Store compliance polish.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,17 +25,24 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.1.5
+## What's new in v1.2.0
 
-**Voices, gears, and polish.** KittenTTS v0.8 voices, gzip downloads, AGP 9 migration, inbox fix, and accessibility improvements across the board.
+**Play Store ready.** Supertonic 3 TTS engine, collapsing headers, chapter previews, DND sleep timer, and Play Store compliance polish.
 
-- **KittenTTS v0.8 voices.** Upgraded Kitten nano models from v0.1 to v0.8 — clearer, more natural speech with named speaker variants. (#1113 / #1115)
-- **Supertonic 3 engine scaffold.** Catalog entries, sample-rate cache, and render-job wiring for the upcoming Supertonic 3 TTS engine. (#1114 / #1120)
-- **Inbox unread count.** New-chapter notifications now accumulate correctly across coalesced polls instead of resetting to the latest poll's count. (#1083 / #1122)
-- **Voice downloads use gzip.** Model files download gzip-compressed with transparent decompression, cutting bandwidth on large ONNX models. Sub-8 KB files (voices.bin, tokens.txt) skip compression overhead. (#1112 / #1116)
-- **Accessibility semantics.** Settings rows, chat read-aloud buttons, and tool-call cards now announce coherently via TalkBack instead of exposing fragmented or unlabeled descendants. (#491 / #1125)
-- **AGP 9 new DSL.** Removed `android.newDsl=false` and switched to AGP 9's built-in Kotlin compilation (`android.builtInKotlin=true`), eliminating the separate `kotlin-android` plugin across all 37 modules. (#923 / #1124)
-- **Dependencies.** Kotlin 2.4.0, Hilt/Dagger 2.60, compileSdk 37, Coil 3.5.0, Lifecycle 2.11.0, core-ktx 1.19.0, CameraX 1.6.1, sherpa-onnx 1.13.3, Commonmark 0.29.0, Gradle 9.6.1, Compose BOM latest. (#1100–#1109, #1111)
+- **Supertonic 3 TTS engine.** Third in-process voice family via VoxSherpa v2.9.0 — wires `SupertonicEngine` into `EnginePlayer`'s dispatch table with sample-rate cache, render-job support, and catalog integration. (#1191 / #1205)
+- **Collapsing headers.** Library and Browse screens now collapse their title bars on scroll for more content space, with smooth spring animations. (#1195 / #1213)
+- **Chapter content previews.** Chapter list entries show a snippet of the chapter body text, giving a quick preview before opening. (#1189 / #1201)
+- **Auto-enable Do Not Disturb with sleep timer.** When the sleep timer activates, Candela can optionally enable DND to silence notifications. (#1190 / #1199)
+- **Confirm before destructive sign-out.** Cloud sync sign-out now shows a confirmation dialog to prevent accidental data loss. (#1197 / #1200)
+- **Report objectionable content.** Settings → About now includes a "Report objectionable content" mailto link for App Store compliance. (#1140 / #1188)
+- **User-Agent centralized.** All 16 source modules now send a descriptive `Candela/<version>` User-Agent instead of OkHttp's default, improving API compliance and debugging. (#1141 / #1196, #1204 / #1215)
+- **Supertonic voices gated.** Supertonic 3 voices are hidden from the catalog until the engine is present, preventing "engine not found" errors. (#1202 / #1209)
+- **uriHandler.openUri guards.** Two more unguarded `openUri` calls wrapped in try-catch to prevent crashes on devices without a default browser. (#1203 / #1207)
+- **Radio ExoPlayer position sampling.** ExoPlayer position polling now runs on the main looper, fixing a threading assertion on some devices. (#1192 / #1206)
+- **AO3 politeness gate.** Archive of Our Own requests are now rate-limited to 1 req/sec with honest compliance documentation. (#1141 / #1193)
+- **Sync sign-out cleanup.** InstantDB records are now deleted on sign-out instead of being orphaned. (#1139 / #1194)
+- **Play Store feature graphic.** Rebranded to Candela identity. (#1198 / #1212)
+- **NoopDaos test fakes.** Completed stale DAO fakes for epub-writer tests. (#1210)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
