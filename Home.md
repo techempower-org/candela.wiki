@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.2.1_
+_Current version: v1.2.3_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.2.1 — v1.2.1](https://github.com/techempower-org/candela/releases/tag/v1.2.1) — Hotfix: radio and LibriVox audio streams now play immediately instead of showing a permanent "Retry" error.
+📦 **Latest release:** [v1.2.3 — v1.2.3](https://github.com/techempower-org/candela/releases/tag/v1.2.3) — Supertonic 3 voices are now visible in the voice catalog.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,11 +25,11 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.2.1
+## What's new in v1.2.3
 
-Hotfix: radio and LibriVox audio streams now play immediately instead of showing a permanent "Retry" error.
+Supertonic 3 voices are now visible in the voice catalog.
 
-- **Audio chapter race condition.** Radio and LibriVox chapters now carry their stream URL from creation time via `ChapterInfo.audioUrl`, eliminating the race between `ChapterDownloadWorker.setBody()` and `EnginePlayer.loadAndPlay()` that caused permanent "Chapter not ready" errors. (#1221 / #1222)
+- **Supertonic 3 voices enabled.** The `SUPERTONIC_ENABLED` gate was never flipped when the engine landed in v1.2.0 — Supertonic voices now appear in Settings > Voices. (#1236 / #1237)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
