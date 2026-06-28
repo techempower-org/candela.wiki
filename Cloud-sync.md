@@ -1,9 +1,9 @@
 <!-- AUTO-GENERATED FROM docs/sync.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `6dba626`. Edit there, not here._
+_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `b8525b2`. Edit there, not here._
 
 # Cloud sync (InstantDB)
 
-Candela v0.6 introduces cloud sync via [InstantDB](https://www.instantdb.com).
+Candela introduces cloud sync via [InstantDB](https://www.instantdb.com) (shipped in v0.5.12).
 The goal: a reinstall (or accidental `adb uninstall`) doesn't wipe your
 library, follows, reading positions, bookmarks, pronunciation dictionary,
 or your AI keys. Sign in on a new device → everything comes back.
