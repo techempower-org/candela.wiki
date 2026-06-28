@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `e98fea0`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `5d6abce`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.2.4] -- 2026-06-28
+
+Supertonic 3 model files hosted and downloadable.
+
+### Fixed
+
+- **Supertonic model hosting.** Extracted the 7 model files from the upstream sherpa-onnx tar.bz2 and uploaded them as flat assets to VoxSherpa-TTS `supertonic-v1` release. Updated the progress bar size estimate from 60 MB placeholder to the actual 139 MB. (#1236)
 
 ## [1.2.3] -- 2026-06-27
 
