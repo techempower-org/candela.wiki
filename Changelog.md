@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `5d6abce`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `6dba626`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.2.5] -- 2026-06-28
+
+Supertonic voices load without crashing.
+
+### Fixed
+
+- **Supertonic XNNPACK crash.** The int8 ONNX graphs trigger a SIGSEGV inside XNNPACK on ARM64 during session creation. Native crashes bypass Java's try/catch provider fallback, killing the process before the CPU retry can run. Switched Supertonic to CPU-only provider (VoxSherpa-TTS v2.10.0). (#1236)
 
 ## [1.2.4] -- 2026-06-28
 
