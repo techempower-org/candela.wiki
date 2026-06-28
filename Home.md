@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.2.3_
+_Current version: v1.2.4_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.2.3 — v1.2.3](https://github.com/techempower-org/candela/releases/tag/v1.2.3) — Supertonic 3 voices are now visible in the voice catalog.
+📦 **Latest release:** [v1.2.4 — v1.2.4](https://github.com/techempower-org/candela/releases/tag/v1.2.4) — Supertonic 3 model files hosted and downloadable.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,11 +25,11 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.2.3
+## What's new in v1.2.4
 
-Supertonic 3 voices are now visible in the voice catalog.
+Supertonic 3 model files hosted and downloadable.
 
-- **Supertonic 3 voices enabled.** The `SUPERTONIC_ENABLED` gate was never flipped when the engine landed in v1.2.0 — Supertonic voices now appear in Settings > Voices. (#1236 / #1237)
+- **Supertonic model hosting.** Extracted the 7 model files from the upstream sherpa-onnx tar.bz2 and uploaded them as flat assets to VoxSherpa-TTS `supertonic-v1` release. Updated the progress bar size estimate from 60 MB placeholder to the actual 139 MB. (#1236)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
