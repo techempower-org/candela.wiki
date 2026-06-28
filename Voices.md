@@ -1,6 +1,6 @@
 # Voices
 
-Candela ships **three local voice families** wrapped in [VoxSherpa-TTS](https://github.com/techempower-org/VoxSherpa-TTS) (an in-process neural-TTS engine that re-projects [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) plus the Piper, Kokoro, and KittenTTS wrappers into a single Android AAR — no second APK, no `TextToSpeech` framework, no engine-binding handshake), plus **one optional cloud backend**:
+Candela ships **four local voice families** wrapped in [VoxSherpa-TTS](https://github.com/techempower-org/VoxSherpa-TTS) (an in-process neural-TTS engine that re-projects [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) plus the Piper, Kokoro, KittenTTS, and Supertonic wrappers into a single Android AAR — no second APK, no `TextToSpeech` framework, no engine-binding handshake), plus **one optional cloud backend**:
 
 ## Voice families
 
@@ -27,6 +27,13 @@ Candela ships **three local voice families** wrapped in [VoxSherpa-TTS](https://
 - **Strength:** lightest tier — designed for slow devices where Piper-high struggles. The "first chapter in 10 seconds" voice family.
 - **Best:** entry-level Android phones, very-slow-CPU situations, "first install just wants to hear the thing read aloud"
 - **Count:** 8 speakers in catalog
+
+### Supertonic 3 *(local, in-process — newest, live since v1.2.3)*
+
+- **Size:** ~139 MB of model files, downloaded on first use ([#1236](https://github.com/techempower-org/candela/issues/1236))
+- **Speakers:** 10 en_US speakers (5 female, 5 male) from a shared model
+- **Strength:** the newest neural family — a step up in naturalness. The engine was wired in v1.2.0 ([#1191](https://github.com/techempower-org/candela/issues/1191)); the voices went live once the `SupertonicEngine` synthesizer was enabled and its models were hosted in v1.2.3–v1.2.4 ([#1237](https://github.com/techempower-org/candela/issues/1237) / [#1236](https://github.com/techempower-org/candela/issues/1236)).
+- **Best:** modern phones and tablets that want the latest-quality English narration
 
 ### Azure HD *(cloud, BYOK)*
 

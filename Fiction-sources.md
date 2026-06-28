@@ -1,6 +1,6 @@
 # Fiction sources
 
-Candela has **twenty-one fiction backends** as of v0.5.51 (up from twelve at v0.5.22, seventeen at v0.5.38). Each can be toggled on/off independently in **Settings → Plugins** — the plugin manager iterates the registry automatically thanks to the `@SourcePlugin` annotation + `:core-plugin-ksp` KSP processor (v0.5.27). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
+Candela has **twenty-five fiction backends** as of v1.2.4 (up from twelve at v0.5.22, twenty-one at v0.5.51). Each can be toggled on/off independently in **Settings → Plugins** — the plugin manager iterates the registry automatically thanks to the `@SourcePlugin` annotation + `:core-plugin-ksp` KSP processor (v0.5.27). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
 
 | Source | Module | Shipped | Hosted by |
 |--------|--------|---------|-----------|
@@ -9,10 +9,13 @@ Candela has **twenty-one fiction backends** as of v0.5.51 (up from twelve at v0.
 | Memory Palace | `:source-mempalace` | v0.4.x | you (LAN-only) |
 | RSS / Atom feeds | `:source-rss` | v0.4.71+, [#236](https://github.com/techempower-org/candela/issues/236) | any feed publisher |
 | Local EPUB folder | `:source-epub` | v0.4.71+, [#235](https://github.com/techempower-org/candela/issues/235) | your device |
+| Local PDF file | `:source-pdf` | v1.1.0, [#996](https://github.com/techempower-org/candela/issues/996) | your device |
+| Scanned text (OCR) | `:source-ocr` | v1.1.0, [#995](https://github.com/techempower-org/candela/issues/995) | your device (on-device ML Kit) |
 | Outline (self-hosted wiki) | `:source-outline` | v0.4.78+, [#245](https://github.com/techempower-org/candela/issues/245) | you (your Outline server) |
 | Project Gutenberg | `:source-gutenberg` | v0.5.x, [#237](https://github.com/techempower-org/candela/issues/237) | gutenberg.org / Gutendex |
 | Archive of Our Own | `:source-ao3` | v0.5.x, [#381](https://github.com/techempower-org/candela/issues/381); auth PR1 v0.5.51 [#426](https://github.com/techempower-org/candela/issues/426) | archiveofourown.org |
 | Standard Ebooks | `:source-standard-ebooks` | v0.5.x, [#375](https://github.com/techempower-org/candela/issues/375) | standardebooks.org |
+| LibriVox | `:source-librivox` | v1.1.0, [#1015](https://github.com/techempower-org/candela/issues/1015) | librivox.org (public-domain audiobooks) |
 | Wikipedia | `:source-wikipedia` | v0.5.x, [#377](https://github.com/techempower-org/candela/issues/377) | `<lang>.wikipedia.org` |
 | Wikisource | `:source-wikisource` | v0.5.x | `<lang>.wikisource.org` |
 | Radio | `:source-radio` (was `:source-kvmr` → renamed [#417](https://github.com/techempower-org/candela/issues/417)) | v0.5.20 + Radio Browser search | KVMR / Cap Public / KQED / KCSB / SomaFM + Radio Browser API (30k+ stations) |
@@ -26,7 +29,7 @@ Candela has **twenty-one fiction backends** as of v0.5.51 (up from twelve at v0.
 | **Slack** | `:source-slack` | **v0.5.51**, [#454](https://github.com/techempower-org/candela/issues/454) | slack.com workspaces (bot-token auth) |
 | **Matrix** | `:source-matrix` | **v0.5.51**, [#457](https://github.com/techempower-org/candela/issues/457) | federated (matrix.org, kde.org, FOSDEM, self-hosted Synapse / Dendrite / Conduit) |
 
-Plus the **Readability catch-all** (`:source-readability`, [#472](https://github.com/techempower-org/candela/issues/472)) — always-on, lowest-confidence match (0.1). Any HTTP(S) URL not otherwise claimed by one of the 21 specialized backends produces a single-chapter "article" fiction via Readability4J. *No URL is a dead-end.*
+Plus the **Readability catch-all** (`:source-readability`, [#472](https://github.com/techempower-org/candela/issues/472)) — always-on, lowest-confidence match (0.1). Any HTTP(S) URL not otherwise claimed by one of the 24 specialized backends produces a single-chapter "article" fiction via Readability4J. *No URL is a dead-end.*
 
 ## Royal Road
 
@@ -43,7 +46,7 @@ The flagship source — full-fidelity browsing with the same filter set as the w
 Browse fiction repos hosted on GitHub. Each repo with a `book.toml` (mdbook layout) becomes a fiction; chapters resolve from `SUMMARY.md` and the linked markdown files.
 
 **Backends within the source:**
-- **Registry** — curated list at [storyvox-registry](https://github.com/techempower-org/storyvox-registry).
+- **Registry** — curated list at [candela-registry](https://github.com/techempower-org/candela-registry).
 - **Search** — live `/search/repositories` calls.
 - **Topic-tag multi-select + archived qualifier** for refining search.
 - **My Repos / Starred / Gists** — visible only when signed in (#200, #201, #202).
@@ -68,7 +71,7 @@ Mount your own [Memory Palace](https://github.com/techempower-org/mempalace) as 
 
 ## RSS / Atom feeds
 
-Subscribe to any RSS or Atom feed; each item becomes a chapter, the feed itself becomes a fiction. Suggested-feeds list is curated in the separate [storyvox-feeds](https://github.com/techempower-org/storyvox-feeds) repo and fetched at runtime ([#246](https://github.com/techempower-org/candela/issues/246)) — bumping that list is a docs-only change in storyvox-feeds, no app release required.
+Subscribe to any RSS or Atom feed; each item becomes a chapter, the feed itself becomes a fiction. Suggested-feeds list is curated in the separate [candela-feeds](https://github.com/techempower-org/candela-feeds) repo and fetched at runtime ([#246](https://github.com/techempower-org/candela/issues/246)) — bumping that list is a docs-only change in candela-feeds, no app release required.
 
 **Setup:** Browse → RSS tab → either pick a suggested feed or paste a URL.
 
@@ -152,6 +155,18 @@ Slack channels as fictions via the Web API ([#454](https://github.com/techempowe
 Federated Matrix rooms as fictions via the Client-Server API ([#457](https://github.com/techempower-org/candela/issues/457), v0.5.51). Works against matrix.org, kde.org, fosdem.org, or any self-hosted Synapse / Dendrite / Conduit server. Room = fiction, message = chapter (with same-sender coalescing so a thread of small messages from one author reads as a single chapter).
 
 **Default OFF** on fresh installs. The Settings → Plugins screen surfaces it; bot-token / access-token onboarding gates content visibility.
+
+## LibriVox
+
+Public-domain **human-narrated** audiobooks from [librivox.org](https://librivox.org) ([#1015](https://github.com/techempower-org/candela/issues/1015), v1.1.0). Unlike every other backend, LibriVox chapters are *pre-recorded audio*, not TTS — each chapter's `audioUrl` is a public MP3 that plays through Media3 / ExoPlayer directly, bypassing the neural-voice pipeline. Browse the catalog or search by title/author; tap a book to add it, tap a chapter to stream. (Radio and LibriVox are the two audio-stream backends — everything else is narrated by the TTS engine.)
+
+## Local PDF file
+
+Open a `.pdf` from your device and have it read aloud ([#996](https://github.com/techempower-org/candela/issues/996), v1.1.0). Candela extracts the embedded text layer; each page (or logical section) becomes a chapter the TTS engine narrates. Pick a single file or a whole folder of PDFs through the system file picker (Storage Access Framework) — the grant persists, so the folder reappears as a Browse tab. Scanned or image-only PDFs that carry no text layer are best read through the **OCR** source instead.
+
+## Scanned text (OCR)
+
+Turn photos and scans into narrated text entirely **on-device** ([#995](https://github.com/techempower-org/candela/issues/995), v1.1.0). Point the camera at a page (or import an image) and Google ML Kit's on-device recognizer extracts the words — nothing leaves the phone — producing a chapter you can listen to. Useful for physical books, mail, signage, or any printed page. Capture several pages in a row to build a multi-chapter "fiction." Enable it under Settings → Plugins → OCR.
 
 ## Adding a backend
 

@@ -14,12 +14,14 @@ Settings is a brass-edged section hub of cards in **Settings → (section)** —
   - **Offline fallback voice** — local voice to use if Azure errors mid-chapter
 
 ### Voice library
-Top-level entry post-v0.5.42 (no longer nested inside Voice & Playback). Engine-grouped picker — Piper (45), Kokoro (53), KittenTTS (8), and — once configured — Azure HD (20). ★ favorites surface to the top.
+Top-level entry post-v0.5.42 (no longer nested inside Voice & Playback). Engine-grouped picker — Piper (45), Kokoro (53), KittenTTS (8), Supertonic 3 (10), and — once configured — Azure HD (20). ★ favorites surface to the top. Supertonic 3 (~139 MB shared model) is the newest local family — live since v1.2.3 (see [Voices](Voices)).
 
 ### Reading
 - **Theme** — System / Light / Dark.
 - **Sleep timer** — durations + end-of-chapter mode.
 - **Shake to extend sleep timer** (#150) — when ON, shaking during the 10s fade tail re-arms the timer for 15 minutes. Disable for bumpy commutes.
+- **Auto Do Not Disturb** ([#1190](https://github.com/techempower-org/candela/issues/1190) / [#1199](https://github.com/techempower-org/candela/issues/1199), v1.2.0) — optionally silence notifications while the sleep timer is running.
+- **Bedtime auto-sleep** ([#1110](https://github.com/techempower-org/candela/issues/1110), v1.1.4) — arm the sleep timer automatically when your phone enters Sleep / Bedtime mode (Samsung Modes & Routines, Android Digital Wellbeing, or manual DND), at your last-used shake-extend duration. Toggle under **Voice & Playback**.
 
 ### Performance
 - **Warm-up Wait** — ON shows a brass spinner during engine cold-start; OFF starts playback immediately and accepts brief silence (#98 Mode A).
@@ -51,7 +53,7 @@ The producer thread is pinned to `URGENT_AUDIO` priority so it doesn't get desch
 - **Sessions** ([#218](https://github.com/techempower-org/candela/issues/218)) — review past chats, delete sessions, jump back into one.
 
 ### Plugins
-Brass-edged card grid iterating the `@SourcePlugin` registry — one card per backend. Search input, On / Off / All chips, tap-for-details modal. Three category sections: **Fiction sources** (21 in-tree at v0.5.51), **Audio streams** (Radio), **Voice bundles** (v2 placeholder). Adding a new backend automatically surfaces a card. New v0.5.51 entries: Telegram, Palace Project, Slack, Matrix (last three default OFF on fresh installs).
+Brass-edged card grid iterating the `@SourcePlugin` registry — one card per backend. Search input, On / Off / All chips, tap-for-details modal. Three category sections: **Fiction sources** (25 in-tree), **Audio streams** (Radio), **Voice bundles** (v2 placeholder). Adding a new backend automatically surfaces a card. OCR, PDF, and LibriVox joined in v1.1.0; Telegram, Palace Project, Slack, and Matrix in v0.5.51 (the last three default OFF on fresh installs).
 
 ### Pronunciation dictionary
 Per-word phonetic overrides. Syncs across devices via InstantDB.
@@ -78,3 +80,8 @@ Cross-device sync of library, follows, positions, bookmarks, pronunciation, and 
 ## DataStore keys
 
 All preferences persist in `storyvox_settings.preferences_pb`. Voice preferences live in a separate `voices_settings.preferences_pb`. Secrets (RR cookies, GitHub OAuth tokens, Azure key + region, AO3 cookies, bot tokens for Telegram/Slack/Matrix, Notion integration token) live in `EncryptedSharedPreferences`. InstantDB sync replicates library/follows/positions/bookmarks/pronunciation/secrets across devices. DataStore wipes only on uninstall + reinstall (or `pm clear`); upgrades preserve everything.
+
+## See also
+
+- [Reading & library](Reading-and-library) — reader gestures: highlights & notes, find-in-chapter, shelves, library sort, add-by-URL
+- [Export & extras](Export-and-extras) — audiobook (.m4b) export, EPUB export, the Now-Playing home-screen widget

@@ -3,8 +3,8 @@
 ## Toolchain
 
 - **JDK 17** (any distribution; OpenJDK works).
-- **Android SDK 35** (compileSdk + targetSdk; minSdk = 26).
-- **Gradle 8.x** — the wrapper is checked in, just `./gradlew`.
+- **Android SDK 37** (compileSdk; targetSdk 35; minSdk 26).
+- **Gradle 9.6.1** — the wrapper is checked in, just `./gradlew`.
 - **No NDK needed** — VoxSherpa-TTS ships as an AAR with prebuilt natives.
 
 ## Clone + build
@@ -19,7 +19,7 @@ The signed debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Modules
 
-Thirteen modules — `:app`, `:feature`, `:core-data`, `:core-llm`, `:core-playback`, `:core-ui`, `:source-royalroad`, `:source-github`, `:source-mempalace`, `:source-rss`, `:source-epub`, `:source-outline`, `:source-azure`, `:wear`. See [Architecture](Architecture).
+**Thirty-eight Gradle modules**: `:app`, `:feature`, six `:core-*` modules (`core-data`, `core-llm`, `core-playback`, `core-plugin-ksp`, `core-sync`, `core-ui`), `:wear`, `:baselineprofile`, and **28 `:source-*` modules** — 25 implementing `FictionSource` plus `:source-azure` (cloud-voice backend), `:source-epub-writer`, and `:source-audiobook-writer` (export writers). The full auto-generated list is on the [Modules](Modules) page; see [Architecture](Architecture).
 
 ## Tests
 
@@ -33,7 +33,7 @@ JVM unit tests only; Robolectric pulls in Android resources for the few tests th
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell monkey -p in.jphe.storyvox -c android.intent.category.LAUNCHER 1
+adb shell monkey -p org.techempower.candela -c android.intent.category.LAUNCHER 1
 ```
 
 ## Signing
@@ -44,7 +44,7 @@ For Play Store distribution, swap to a CI-secret-stored release keystore; tracke
 
 ## CI
 
-`.github/workflows/android.yml` builds the debug APK on every `main` push and on every tag. Tagged releases attach the APK to the GitHub release. Copilot review runs on PRs as the merge gate.
+`.github/workflows/android.yml` builds the debug APK on every `main` push and on every tag. Tagged releases attach the APK to the GitHub release. The **Build APK** check is the only required merge gate; CodeRabbit, DeepSource, and Gemini run on PRs as advisory reviewers.
 
 ## Configure-time git provenance
 

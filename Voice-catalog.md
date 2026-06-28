@@ -1,11 +1,12 @@
 # Voice catalog
 
-Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v0.5.51. **126 voices total** across four engines (three local + one cloud):
+Flat reference of every voice the app ships in `VoiceCatalog.kt` as of v1.2.4. **136 voices total** across five engines (four local + one cloud):
 
 - **Piper** (in-process, local) — 45 voices, single-speaker, ~14–30 MB each.
 - **Kokoro** (in-process, local) — 53 voices in one ~330 MB multi-speaker model.
 - **KittenTTS** (in-process, local — shipped v0.5.36, [#119](https://github.com/techempower-org/candela/issues/119)) — 8 en_US speakers in one ~24 MB shared model. Lightest tier.
 - **Azure HD** (remote, BYOK) — 20 voices, no local download, billed by Microsoft to your key.
+- **Supertonic 3** (in-process, local — *newest, live since v1.2.3*) — 10 en_US speakers (5F / 5M), High quality, from a ~139 MB shared model downloaded on first use ([#1191](https://github.com/techempower-org/candela/issues/1191) / [#1237](https://github.com/techempower-org/candela/issues/1237)).
 
 The narrative version of this catalog lives at the website's [Voices page](https://candela.techempower.org/voices/) and the wiki's [Voices](Voices) page. This page is the lookup table.
 
@@ -179,6 +180,23 @@ Multi-speaker model from [hexgrad/kokoro](https://github.com/hexgrad/kokoro). On
 | `azure_neerja_en_IN_hd` | Neerja (Indian) | en_IN | `en-IN-NeerjaNeural` |
 | `azure_prabhat_en_IN_hd` | Prabhat (Indian) | en_IN | `en-IN-PrabhatNeural` |
 | `azure_clara_en_CA_hd` | Clara (Canadian) | en_CA | `en-CA-ClaraNeural` |
+
+## Supertonic 3 (10 voices)
+
+Newest local family ([#1191](https://github.com/techempower-org/candela/issues/1191), live v1.2.3). Ten en_US speakers from a shared **~139 MB** model bundle (7 files, hosted on the VoxSherpa-TTS `supertonic-v1` release) — downloaded once, like Kokoro. All High quality.
+
+| ID | Name | Gender | Speaker |
+|----|------|--------|---------|
+| `supertonic_f1_en_US_0` | Supertonic F1 | F | 0 |
+| `supertonic_f2_en_US_1` | Supertonic F2 | F | 1 |
+| `supertonic_f3_en_US_2` | Supertonic F3 | F | 2 |
+| `supertonic_f4_en_US_3` | Supertonic F4 | F | 3 |
+| `supertonic_f5_en_US_4` | Supertonic F5 | F | 4 |
+| `supertonic_m1_en_US_5` | Supertonic M1 | M | 5 |
+| `supertonic_m2_en_US_6` | Supertonic M2 | M | 6 |
+| `supertonic_m3_en_US_7` | Supertonic M3 | M | 7 |
+| `supertonic_m4_en_US_8` | Supertonic M4 | M | 8 |
+| `supertonic_m5_en_US_9` | Supertonic M5 | M | 9 |
 
 ## Maintainer notes
 
