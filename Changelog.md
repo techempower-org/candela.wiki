@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `88c5167`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `fcd950a`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.4.3] -- 2026-06-29
+
+**Cloud sync fix.** All CI runners were missing the InstantDB app ID in `local.properties`, causing release builds to ship with sync disabled (`PLACEHOLDER` app ID → `DisabledBackend`).
+
+### Fixed
+
+- Provision `INSTANTDB_APP_ID` on all four CI runners (familiar ×3 + ubox0) so release APKs ship with working cloud sync. (#1344)
 
 ## [1.4.2] -- 2026-06-29
 
