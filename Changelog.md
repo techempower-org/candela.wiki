@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `d8de03d`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `88c5167`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,18 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.4.2] -- 2026-06-29
+
+**Play Store readiness.** Fixes a fiction-not-found error on deep-linked books and wires testTag automation for on-device QA.
+
+### Fixed
+
+- Use the chapter's FK-bound fiction ID in `PlaybackState` instead of the caller's request — prevents a non-canonical ID (URL slug) from leaking into `currentFictionId` and causing a "Fiction not found" error when opening the chapter list. (#1330 / #1336 / #1339)
+
+### Changed
+
+- Wire `testTag()` modifiers to browse source chips, result cards, and fiction detail nav buttons so uiautomator-based on-device QA can target specific UI elements. (#1333 / #1337)
 
 ## [1.4.1] -- 2026-06-29
 
