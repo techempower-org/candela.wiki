@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `c43aaea`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `6b31263`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,10 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+### Changed
+
+- Warm-up status now prefers the engine's own render-ready message and progress (folded into `UiPlaybackState`) over the reader's derived "Warming…" label, with a determinate warm-up bar wired but kept hidden until an engine self-reports progress. Resolves the `#1319` TODO. (#1319 / #1353)
 
 ## [1.4.5] -- 2026-06-29
 
@@ -55,7 +59,7 @@ Entries before v0.5.12 are reconstructed from the git log — see
 
 ### Changed
 
-- Wire `testTag()` modifiers to browse source chips, result cards, and fiction detail nav buttons so uiautomator-based on-device QA can target specific UI elements. (#1333 / #1337)
+- Wire `testTag()` modifiers to browse source chips, result cards, and fiction detail nav buttons so uiautomator-based on-device QA can target specific UI elements. (#1333 / #1335 / #1337)
 
 ## [1.4.1] -- 2026-06-29
 
