@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/sync.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `50aa1b5`. Edit there, not here._
+_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `c2777b4`. Edit there, not here._
 
 # Cloud sync (InstantDB)
 
