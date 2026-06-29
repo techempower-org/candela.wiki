@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.4.5_
+_Current version: v1.4.6_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.4.5 — Six bug fixes + secrets audit](https://github.com/techempower-org/candela/releases/tag/v1.4.5) — Inbox and history taps load correctly, RR follow works when signed in, lock screen skip wired to chapter advance, voice model crash replaced with graceful recovery, CI hardened for all runners.
+📦 **Latest release:** [v1.4.6 — Play Store readiness](https://github.com/techempower-org/candela/releases/tag/v1.4.6) — Warm-up progress bar fix, deprecated API cleanup, and listing copy finalized for first Play Store submission.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,16 +25,14 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.4.5
+## What's new in v1.4.6
 
-**Six bug fixes + secrets audit.** Inbox and history taps load correctly, RR follow works when signed in, lock screen skip wired to chapter advance, voice model crash replaced with graceful recovery, CI hardened for all runners.
+**Play Store readiness.** Warm-up progress bar fix, deprecated API cleanup, and listing copy finalized for first Play Store submission.
 
-- Inbox "new chapter" tap no longer hangs on "loading chapter" — now calls `startListening` before navigating, mirroring the proven FictionDetail path. (#1343 / #1345)
-- History entry tap no longer hangs on "loading chapter" — same root cause and fix pattern as inbox, with `autoPlay = false` to preserve browse intent. (#1350 / #1351)
-- RR follow works when signed in — harvest CSRF token from `/fictions/search` (reliable server-rendered form) instead of the fiction page (AJAX-driven, no hidden input). Splits the old single error into three honest outcomes. (#1331 / #1346)
-- Lock screen / notification pill skip buttons wired to chapter advance via `handleSeek` override in EnginePlayer. (#1341 / #1348)
-- Voice model crash (native SIGSEGV) replaced with graceful "re-download or pick another voice" error — `VoiceManager.modelFilesPresent()` guards the JNI load path. (#1342 / #1349)
-- CI `local.properties` materialization uses rebranded `candela` path + Actions secret fallback + `::warning::` on sync-disabled tag builds. Defense-in-depth `.gitignore` entries for `.env` and service-account JSON. (#1347)
+- Warm-up progress bar in the reader now only appears during the warming state, and uses the non-deprecated `LinearProgressIndicator` lambda overload. (#1319 / #1353 / #1358)
+- Sign-out ≠ deletion: corrected false claim in 5 docs that sign-out deletes cloud data — it only revokes the token. Cloud deletion requires the "Delete cloud data" action. (#1361)
+- Play Store listing copy finalized: title, descriptions, and release notes all under character limits, rebranded from storyvox to Candela, live and canonical copies in sync. (#1359 / #1362 / #1364)
+- Backend source test sweep: 12/15 sources verified on Z Flip3, all 3 playback pipelines proven. (#1361)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
