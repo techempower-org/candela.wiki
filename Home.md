@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.4.6_
+_Current version: v1.5.1_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.4.6 — Play Store readiness](https://github.com/techempower-org/candela/releases/tag/v1.4.6) — Warm-up progress bar fix, deprecated API cleanup, and listing copy finalized for first Play Store submission.
+📦 **Latest release:** [v1.5.1 — Samsung playback hotfix + Wear OS sideload](https://github.com/techempower-org/candela/releases/tag/v1.5.1) — Fixes Piper synthesis cancel loop and system TTS infinite reconnection on Samsung devices. First Wear OS APK in CI.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,14 +25,13 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.4.6
+## What's new in v1.5.1
 
-**Play Store readiness.** Warm-up progress bar fix, deprecated API cleanup, and listing copy finalized for first Play Store submission.
+**Samsung playback hotfix + Wear OS sideload.** Fixes Piper synthesis cancel loop and system TTS infinite reconnection on Samsung devices. First Wear OS APK in CI.
 
-- Warm-up progress bar in the reader now only appears during the warming state, and uses the non-deprecated `LinearProgressIndicator` lambda overload. (#1319 / #1353 / #1358)
-- Sign-out ≠ deletion: corrected false claim in 5 docs that sign-out deletes cloud data — it only revokes the token. Cloud deletion requires the "Delete cloud data" action. (#1361)
-- Play Store listing copy finalized: title, descriptions, and release notes all under character limits, rebranded from storyvox to Candela, live and canonical copies in sync. (#1359 / #1362 / #1364)
-- Backend source test sweep: 12/15 sources verified on Z Flip3, all 3 playback pipelines proven. (#1361)
+- Piper synthesis no longer gets cancelled in a tight loop on Samsung devices. Root cause: system TTS roster churn re-emitted the same voice ID, and EnginePlayer rebuilt the pipeline for each emission during the model-load window. Added `lastReactedVoiceId` dedup guard. (#1383)
+- System TTS infinite connect/disconnect loop on Samsung devices. The null-target `TextToSpeech` init hit Samsung's private engine, looping forever. New `TtsEngineResolver` resolves a public engine explicitly, with 8s timeout on init. (#1384)
+- Wear OS APK now built in CI alongside the phone APK. Tag builds produce `candela-wear-<tag>.apk` in GitHub Releases, signed with the same key for Wearable Data Layer pairing.
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
