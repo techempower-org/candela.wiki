@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `7e68002`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `69d1103`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,15 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.5.2] -- 2026-06-29
+
+**Samsung TTS step-2 fix.** Stops the roster's per-engine enumeration from binding Samsung's private TTS engine, which triggered an infinite reconnect loop that survived `TextToSpeech.shutdown()`.
+
+### Fixed
+
+- System TTS voice roster skips Samsung's private engine (`com.samsung.SMT`) during per-engine enumeration. The bind refusal triggered a framework Handler reconnect loop that `shutdown()` couldn't stop, burning CPU for the process lifetime. (#1390)
+- `SystemTtsEngine.loadModel()` uses Google TTS as explicit fallback when no engine name is configured, never the private device default.
 
 ## [1.5.1] -- 2026-06-29
 
