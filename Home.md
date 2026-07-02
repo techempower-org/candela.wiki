@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.6.0_
+_Current version: v1.8.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.6.0 — Library Nocturne — Wear OS companion app](https://github.com/techempower-org/candela/releases/tag/v1.6.0) — The complete watch experience: control playback, browse chapters, adjust speed, set sleep timers, and read the teleprompter — all from your wrist.
+📦 **Latest release:** [v1.8.0 — Jade Warden](https://github.com/techempower-org/candela/releases/tag/v1.8.0) — The Morning Briefing arrives, and feeds stop failing silently.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,32 +25,23 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.6.0
+## What's new in v1.8.0
 
-**Library Nocturne — Wear OS companion app.** The complete watch experience: control playback, browse chapters, adjust speed, set sleep timers, and read the teleprompter — all from your wrist.
+**Jade Warden.** The Morning Briefing arrives, and feeds stop failing silently.
 
-- Glanceable "Now Playing" tile with title, progress ring, and one-tap play/pause via Protolayout. (#1419)
-- Watch-face complications: Now Playing (short text + ranged value) and Listening Today (stats). Auto-refresh on DataClient changes. (#1416)
-- Ambient (always-on) low-power display: dimmed monochrome layout with tick-based minute updates, preserving OLED burn-in protection. (#1426)
-- Ongoing Activity media chip: foreground service reflecting phone playback state on the watch face. (#1423)
-- Rotating-bezel / touch-ring volume control with haptic detents on NowPlayingScreen. (#1397)
-- Playback speed control per-fiction on the watch, synced via DataClient. (#1417)
-- Chapter navigation on long-press with elapsed/remaining time readout. (#1411)
-- Sleep timer control from the watch — set, extend, or cancel the phone's active timer. (#1414)
-- Recording controls on NowPlayingScreen — start/stop/pause recording from the wrist. (#1422)
-- Voice-paced teleprompter line display on the wrist, synced with phone playback. (#1399)
-- Haptic feedback for bezel volume adjustments and transport control taps. (#1415)
-- Accessibility: semantic groups with roles, live regions for state changes, content descriptions for all interactive elements. (#1421)
-- Disconnect UX: pulsing retry dot animation and Reconnect chip when phone link drops. (#1425)
-- UI polish: 48dp minimum touch targets, adaptive cover art, teleprompter entry point. (#1398)
-- Smooth scrub arc with play/pause crossfade and proper buffering state rendering. (#1420)
-- Shared StatusTokens.ErrorDark color instead of inlined hex for error states. (#1418)
-- Rebrand storyvox → Candela in all Wear display strings. (#1395)
-- Candela adaptive launcher icon on the watch (replaced stock compass). (#1396)
-- Externalized all hardcoded UI strings for i18n readiness. (#1412)
-- RecordingController seam extracted for Wear record remote integration. (#1410)
-- Teleprompter script stores unified + reader consumer wired for cross-module access. (#1413)
-- Playback position extrapolated between phone beacons for smoother progress display. (#1424)
+- **Morning Briefing** — one tap assembles Hacker News, arXiv, your RSS feeds, and GitHub into a single continuous narrated episode with cross-book auto-advance. Settings hub → Podcasts. (#1467, #1483)
+- Bookshare partner API key field in Settings — discovery lights up the moment a key is entered (dormant until the Benetech partnership; downloads stay gated). (#1471, #1485)
+- Browse chips and search hints now come from each source's own plugin descriptor. (#1482, #1487)
+- **RSS feeds no longer fail silently.** A freshly-added feed could sit on an empty chapter list forever (a refresh guard skipped fetching, and every error was swallowed). The chapter list now shows loading / a clear error with Retry / an honest empty state — and Retry forces a real fetch. (#1489, #1490)
+- Chapter taps on RSS feeds are instant after the list loads — the feed is cached instead of re-downloaded on every tap. (#1490)
+- Rate-limited feed servers (reddit's instant 429s) surface as "try again later" instead of hanging; Cloudflare blocks are reported honestly. (#1490)
+- Adding a site's homepage now auto-discovers its RSS/Atom feed. (#1490)
+- New-chapter notification taps load the chapter before opening the reader. (#1455, #1477)
+- Wear: transient volume arc on bezel turns; Teleprompter/Sleep touch targets meet 48dp. (#1401, #1402, #1479)
+- New sources need only a `@SourcePlugin` annotation — KSP generates all routing; 27 modules of hand-written DI deleted. (#1400, #1481)
+- Wear app rebranded to `org.techempower.candela.wear`. (#1403, #1475)
+- Tagged releases attach a Play-ready release-signed AAB, with a CI guard that withholds any debug-signed bundle. (#1476, #1484)
+- Reader intent extras consolidated into one compiler-enforced contract. (#1478, #1486)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
