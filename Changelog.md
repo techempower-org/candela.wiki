@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `9d0fbda`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `f17ed49`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.8.1] -- 2026-07-02
+
+**Mythic Grimoire.**
+
+### Fixed
+
+- The reader no longer spins on "Loading chapter…" forever when a chapter can't be fetched (e.g. a rate-limited feed): the silent 30-second give-up now surfaces as "Couldn't start this chapter" with a Retry that actually re-attempts the load. Completes #1489. (#1499)
 
 ## [1.8.0] -- 2026-07-02
 
