@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.8.1_
+_Current version: v1.9.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** twenty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.8.1 — Mythic Grimoire](https://github.com/techempower-org/candela/releases/tag/v1.8.1)
+📦 **Latest release:** [v1.9.0 — Eldritch Lantern](https://github.com/techempower-org/candela/releases/tag/v1.9.0) — Anyone can write a source or voice plugin — and Notion sub-pages finally chapter correctly.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -20,16 +20,21 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Voices](Voices)** — Piper, Kokoro, KittenTTS, Azure HD, voice library
 - **[Voice catalog](Voice-catalog)** — Flat reference of all catalog entries
 - **[Settings reference](Settings-reference)** — Every knob explained
-- **[Architecture](Architecture)** — Forty modules, plugin seam, data flow
+- **[Architecture](Architecture)** — Forty-one modules, plugin seam, data flow
 - **[Building from source](Building-from-source)** — Toolchain, gradle, signing
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.8.1
+## What's new in v1.9.0
 
-**Mythic Grimoire.**
+**Eldritch Lantern.** Anyone can write a source or voice plugin — and Notion sub-pages finally chapter correctly.
 
-- The reader no longer spins on "Loading chapter…" forever when a chapter can't be fetched (e.g. a rate-limited feed): the silent 30-second give-up now surfaces as "Couldn't start this chapter" with a Retry that actually re-attempts the load. Completes #1489. (#1499)
+- **Plugin contributor system** — a new source backend or voice engine is now a scaffold command (`scripts/new-source.sh`, `scripts/new-voice-engine.sh`) + one annotation, with contract-test kits (`core-source-testkit`) that turn the tribal gotchas (IO-dispatch pin, auth mapping, Cloudflare detection) into executable checks, and contributor guides (`docs/CONTRIBUTING-SOURCES.md`, `CONTRIBUTING-VOICES.md`). Voice engines gain a `ModelSpec`/`loadModel` data contract, `@VoicePlugin` KSP-generated bindings, and an optional `StreamingSynth` pooled-parallel-synth capability. (#1488)
+- **Notion sub-pages now become chapters.** A Notion page whose entries are child sub-pages (not `heading_1` sections) was collapsing into a single "Intro" chapter; it now reads as an Introduction (the page's lead content) plus one chapter per sub-page. (#1508, #1510)
+- Cloudflare-challenge 403s on Standard Ebooks and Project Gutenberg no longer misreport as "sign in required" (the challenge check now precedes the auth mapping). (#1488)
+- Hacker News transient 403s (Firebase throttling) are retryable again instead of terminally failing downloads — HN has no login to require. (#1488)
+- Cross-family voice swaps can no longer route sentences to the previous voice's parallel-synth pool. (#1488)
+- KSP now generates all source routing; 27 modules of hand-written DI bindings deleted — a new source is annotation-only. (#1400, #1481)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
