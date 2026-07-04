@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM settings.gradle.kts BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts) @ `4ec3c64`. Edit there, not here._
+_Synced from [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts) @ `9a49d62`. Edit there, not here._
 
 # Modules
 
