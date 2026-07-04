@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/compose-gotchas.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/compose-gotchas.md`](https://github.com/techempower-org/candela/blob/main/docs/compose-gotchas.md) @ `d2780c5`. Edit there, not here._
+_Synced from [`docs/compose-gotchas.md`](https://github.com/techempower-org/candela/blob/main/docs/compose-gotchas.md) @ `c5b24aa`. Edit there, not here._
 
 # Compose gotchas
 
