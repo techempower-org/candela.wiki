@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/ROADMAP.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/ROADMAP.md`](https://github.com/techempower-org/candela/blob/main/docs/ROADMAP.md) @ `da5988e`. Edit there, not here._
+_Synced from [`docs/ROADMAP.md`](https://github.com/techempower-org/candela/blob/main/docs/ROADMAP.md) @ `1ddbe8b`. Edit there, not here._
 
 # Candela roadmap
 
