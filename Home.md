@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.12.4_
+_Current version: v1.12.5_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** thirty-three fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.12.4 — Kindled Pinnacle](https://github.com/techempower-org/candela/releases/tag/v1.12.4) — Text lands clean — imported files, EPUBs, RSS feeds, and Standard Ebooks all keep their paragraph breaks now — Settings is grouped and searchable with per-source config surfaced, and a Notion book that gained chapters after a parser upgrade stops showing its stale one-chapter list.
+📦 **Latest release:** [v1.12.5 — Kindled Quartz](https://github.com/techempower-org/candela/releases/tag/v1.12.5) — The Settings hub gains its remaining gap subscreens — Downloads & Storage, Notifications, Benefits, and Teleprompter recording — and more per-source config moves out of the legacy long-scroll. Every buried setting now has a discoverable home.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,18 +25,16 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.12.4
+## What's new in v1.12.5
 
-**Kindled Pinnacle.** Text lands clean — imported files, EPUBs, RSS feeds, and Standard Ebooks all keep their paragraph breaks now — Settings is grouped and searchable with per-source config surfaced, and a Notion book that gained chapters after a parser upgrade stops showing its stale one-chapter list.
+**Kindled Quartz.** The Settings hub gains its remaining gap subscreens — Downloads & Storage, Notifications, Benefits, and Teleprompter recording — and more per-source config moves out of the legacy long-scroll. Every buried setting now has a discoverable home.
 
-- **A source served a stale, collapsed chapter list after a parser upgrade** — e.g. a Notion page whose sub-pages became chapters (#1508) kept rendering as a single chapter until a manual refresh. Chapter *bodies* already self-heal on parser changes (via `CHUNKER_VERSION`), but the chapter *list* had no equivalent stamp. A new `CHAPTER_PLAN_VERSION` on the fiction row force-revalidates a list cached under an older planning version on next open (bypassing the 5-minute metadata TTL), so it re-fetches once and re-plans automatically — no manual refresh, and general across all sources. (#1621)
-- **Imported text files lost their line & paragraph breaks** — the text-import path now preserves them. (#1619)
-- **EPUB chapters lost paragraph structure** — paragraph boundaries now survive EPUB body parsing. (#1623)
-- **RSS and Standard Ebooks dropped paragraphs and mangled HTML entities** — both now route through a shared, correct HTML→text conversion. (#1626, #1627)
-- **Settings, reorganised** — the hub is grouped into 7 categories with Cloud Voices surfaced, plus a new **Content Sources** subscreen that un-buries per-source configuration. (#1624, #1630)
-- Consolidated the per-module HTML strippers onto one shared `core-data` `htmlToPlainText`, retiring the divergent copies behind the RSS/EPUB/Standard-Ebooks fidelity drift. (#1628)
-- Notion: `flattenNested` no longer descends into `child_page` sub-pages, so listing a page of sub-pages stops eagerly fetching every child body into the Introduction chapter. (#1621)
-- Reverted the temporary v1.12.2/v1.12.3 sleep-timer `Log.w` diagnostics + shake peak logging now that auto-sleep (#1574) and shake-to-extend (#1595) are confirmed on-device. (#1620)
+- **Downloads & Storage subscreen** (#1632) — a global default download mode (Lazy / Eager / Subscribe) applied to newly-added books, plus Wi-Fi-only downloads, update-check interval, and cache controls, gathered in one place. Ships as a no-op until you opt into Eager/Subscribe.
+- **Notifications subscreen** (#1631) — un-buries the per-source new-chapter inbox toggles (Royal Road / KVMR / Wikipedia) and adds a system-notification permission status with a one-tap deep-link to the OS settings.
+- **Benefits hub entry** (#1634) — a Settings row to re-discover the Screener / Decoder benefits suite.
+- **Persisted teleprompter recording settings** (#1633) — the recording-overlay knobs (countdown, opacity, font size, mirror, camera) and scroll speed now survive across sessions, reached via a gear on the Scripts screen.
+- **Content Sources** (#1630 §B) — Outline and Wikipedia per-source config now live in the shared Content Sources subscreen instead of the legacy long-scroll page.
+- Completes the #1624 settings-IA epic's grouped, searchable hub end-state. New prefs use defaulted interface setters (fakes-safe); the download-mode consumer uses `dagger.Lazy` to avoid a settings↔repo init cycle; teleprompter knobs seed once from persisted defaults (behavior-neutral until adjusted).
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
