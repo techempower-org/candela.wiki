@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/reddit-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/reddit-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/reddit-setup.md) @ `286fcba`. Edit there, not here._
+_Synced from [`docs/reddit-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/reddit-setup.md) @ `d320e3b`. Edit there, not here._
 
 # Reddit setup (#1492)
 
