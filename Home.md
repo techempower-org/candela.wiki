@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.12.5_
+_Current version: v1.12.6_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** thirty-three fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.12.5 — Kindled Quartz](https://github.com/techempower-org/candela/releases/tag/v1.12.5) — The Settings hub gains its remaining gap subscreens — Downloads & Storage, Notifications, Benefits, and Teleprompter recording — and more per-source config moves out of the legacy long-scroll. Every buried setting now has a discoverable home.
+📦 **Latest release:** [v1.12.6 — Luminous Aegis](https://github.com/techempower-org/candela/releases/tag/v1.12.6) — Closes out the Settings overhaul (#1624): a deadline-reminder enable toggle, plus the last of the buried source configuration — Discord, Telegram, Google News, and local .epub/.pdf folders — moved into the Content Sources subscreen.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,16 +25,13 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.12.5
+## What's new in v1.12.6
 
-**Kindled Quartz.** The Settings hub gains its remaining gap subscreens — Downloads & Storage, Notifications, Benefits, and Teleprompter recording — and more per-source config moves out of the legacy long-scroll. Every buried setting now has a discoverable home.
+**Luminous Aegis.** Closes out the Settings overhaul (#1624): a deadline-reminder enable toggle, plus the last of the buried source configuration — Discord, Telegram, Google News, and local .epub/.pdf folders — moved into the Content Sources subscreen.
 
-- **Downloads & Storage subscreen** (#1632) — a global default download mode (Lazy / Eager / Subscribe) applied to newly-added books, plus Wi-Fi-only downloads, update-check interval, and cache controls, gathered in one place. Ships as a no-op until you opt into Eager/Subscribe.
-- **Notifications subscreen** (#1631) — un-buries the per-source new-chapter inbox toggles (Royal Road / KVMR / Wikipedia) and adds a system-notification permission status with a one-tap deep-link to the OS settings.
-- **Benefits hub entry** (#1634) — a Settings row to re-discover the Screener / Decoder benefits suite.
-- **Persisted teleprompter recording settings** (#1633) — the recording-overlay knobs (countdown, opacity, font size, mirror, camera) and scroll speed now survive across sessions, reached via a gear on the Scripts screen.
-- **Content Sources** (#1630 §B) — Outline and Wikipedia per-source config now live in the shared Content Sources subscreen instead of the legacy long-scroll page.
-- Completes the #1624 settings-IA epic's grouped, searchable hub end-state. New prefs use defaulted interface setters (fakes-safe); the download-mode consumer uses `dagger.Lazy` to avoid a settings↔repo init cycle; teleprompter knobs seed once from persisted defaults (behavior-neutral until adjusted).
+- **Deadline reminders enable toggle** (#1631) — a master switch in the Notifications subscreen. Turning it off stops *new* deadline reminders from being scheduled; ones you've already set keep working (never drops an existing alarm). Default on.
+- **Content Sources — the bespoke tail** (#1630 §C) — Discord (guild select), Telegram (channel-discovery probe), Google News (full-article toggle), and local .epub/.pdf folder pickers now live in the Content Sources subscreen instead of the legacy long-scroll page. Per-source config now lives in exactly one place, consistent with the §B migration.
+- Completes the #1624 settings-IA epic + the #1630 source-migration tail (#1644): every per-source config and previously-buried setting now has a discoverable home in the grouped hub. The deadline toggle gates only new scheduling — the boot re-arm path is untouched, so existing reminders can't be dropped.
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
