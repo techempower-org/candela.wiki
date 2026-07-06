@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.12.1_
+_Current version: v1.12.2_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** thirty-three fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.12.1 — Infernal Quartz](https://github.com/techempower-org/candela/releases/tag/v1.12.1) — A QA-pass follow-up to the benefits wave: the Library Inbox badge sits right, the shake-to-extend toggle obeys you, and the sleep timer is now instrumented to root-cause two on-device reports.
+📦 **Latest release:** [v1.12.2 — Ancient Raven](https://github.com/techempower-org/candela/releases/tag/v1.12.2) — A diagnostic build: sleep-timer log levels are raised so the two open on-device reports (#1574 auto-sleep, #1595 shake-to-extend) can be root-caused on a real device. No user-facing change — the verbose logging is reverted alongside the symptom fixes in the next release.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,14 +25,11 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.12.1
+## What's new in v1.12.2
 
-**Infernal Quartz.** A QA-pass follow-up to the benefits wave: the Library Inbox badge sits right, the shake-to-extend toggle obeys you, and the sleep timer is now instrumented to root-cause two on-device reports.
+**Ancient Raven.** A diagnostic build: sleep-timer log levels are raised so the two open on-device reports (#1574 auto-sleep, #1595 shake-to-extend) can be root-caused on a real device. No user-facing change — the verbose logging is reverted alongside the symptom fixes in the next release.
 
-- **Library Inbox tab badge overlap** — the unread count no longer paints over the tab label (`Inbo②` → `Inbox ②`). It now lays out inline using the same `Badge` convention Follows already uses, and folds the count into a curated `contentDescription` so TalkBack speaks "Inbox, N unread". (#1600)
-- **"Shake to extend" toggle was stuck on** — a per-poll engine-state merge (`update.copy(...)`) reset the preference back to ON every ~50 ms, because `EnginePlayer` never writes that controller-owned field, so turning it off never stuck. The controller now preserves its own fields across engine updates via `PlaybackState.withEngineUpdate`, with a regression test. (#1595)
-- **Sleep-timer diagnostics** — bedtime auto-arm and shake-to-extend now emit precise, content-free breadcrumbs (fade-tail enter/exit, accelerometer registration success/failure, and the raw gate inputs) so the two open on-device reports (#1574 auto-sleep didn't arm, #1595 doesn't extend) can be root-caused decisively on a real device. The gate logic is extracted to pure, unit-tested functions (`shouldArmBedtimeSleep`, `shouldListenForShake`, `shouldExtendOnShake`).
-- Library filter-chip spacing and a leading glyph on the TechEmpower "Browse resources" card. (#1600)
+- Raised the bedtime-auto-sleep and shake-to-extend diagnostic breadcrumbs from `Log.i`/`Log.d` to `Log.w` so they survive release minification (release strips `Log.v/d/i` via `-assumenosideeffects`, #1276), plus content-free sub-threshold shake-peak logging in `ShakeDetector` (`mag/maxMag/thr/peaks`) so a single on-device shake is diagnostically definitive. Temporary; reverted with the fixes. (#1574, #1595, #1604)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
