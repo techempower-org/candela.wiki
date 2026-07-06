@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/notion-oauth-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `745222d`. Edit there, not here._
+_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `c21f7df`. Edit there, not here._
 
 # Notion OAuth setup (#1507)
 
