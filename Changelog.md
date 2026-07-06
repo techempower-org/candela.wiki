@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `2222d0c`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `745222d`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,14 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+## [1.12.2] -- 2026-07-05
+
+**Ancient Raven.** A diagnostic build: sleep-timer log levels are raised so the two open on-device reports (#1574 auto-sleep, #1595 shake-to-extend) can be root-caused on a real device. No user-facing change — the verbose logging is reverted alongside the symptom fixes in the next release.
+
+### Under the hood
+
+- Raised the bedtime-auto-sleep and shake-to-extend diagnostic breadcrumbs from `Log.i`/`Log.d` to `Log.w` so they survive release minification (release strips `Log.v/d/i` via `-assumenosideeffects`, #1276), plus content-free sub-threshold shake-peak logging in `ShakeDetector` (`mag/maxMag/thr/peaks`) so a single on-device shake is diagnostically definitive. Temporary; reverted with the fixes. (#1574, #1595, #1604)
 
 ## [1.12.1] -- 2026-07-05
 
