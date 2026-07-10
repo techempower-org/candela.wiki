@@ -1,6 +1,6 @@
 # Fiction sources
 
-Candela has **twenty-five fiction backends** as of v1.2.4 (up from twelve at v0.5.22, twenty-one at v0.5.51). Each can be toggled on/off independently in **Settings → Plugins** — the plugin manager iterates the registry automatically thanks to the `@SourcePlugin` annotation + `:core-plugin-ksp` KSP processor (v0.5.27). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
+Candela has **thirty-four fiction backends** as of v1.13.0 (up from twelve at v0.5.22, twenty-one at v0.5.51, twenty-five at v1.2.4). Each can be toggled on/off independently in **Settings → Plugins** — the plugin manager iterates the registry automatically thanks to the `@SourcePlugin` annotation + `:core-plugin-ksp` KSP processor (v0.5.27). Disabling a backend removes its chip from the Browse picker; if you disable your currently-selected source, Browse auto-snaps to the first remaining one.
 
 | Source | Module | Shipped | Hosted by |
 |--------|--------|---------|-----------|
@@ -28,8 +28,16 @@ Candela has **twenty-five fiction backends** as of v1.2.4 (up from twelve at v0.
 | **Palace Project** | `:source-palace` | **v0.5.51**, [#502](https://github.com/techempower-org/candela/issues/502) | thepalaceproject.org (OPDS catalog, non-DRM only) |
 | **Slack** | `:source-slack` | **v0.5.51**, [#454](https://github.com/techempower-org/candela/issues/454) | slack.com workspaces (bot-token auth) |
 | **Matrix** | `:source-matrix` | **v0.5.51**, [#457](https://github.com/techempower-org/candela/issues/457) | federated (matrix.org, kde.org, FOSDEM, self-hosted Synapse / Dendrite / Conduit) |
+| Google News | `:source-google-news` | v1.4.0 | news.google.com (topic feeds) |
+| Bookshare | `:source-bookshare` | v1.4.0 | bookshare.org (accessible library; discovery wired, full access pending the Benetech partner key) |
+| reddit | `:source-reddit` | v1.10.0, [#1492](https://github.com/techempower-org/candela/issues/1492) | reddit.com (OAuth installed-app; bring your own free client id) |
+| Google Drive | `:source-google-drive` | v1.10.0, [#1496](https://github.com/techempower-org/candela/issues/1496) | your Google Drive (narrow `drive.file` scope) |
+| Your calendar | `:source-calendar` | v1.10.0, [#1495](https://github.com/techempower-org/candela/issues/1495) | your device (on-device `CalendarContract`, never uploaded) |
+| Epic free games | `:source-epic-free-games` | v1.10.0 | store.epicgames.com (weekly free-game rotation) |
+| Prime Gaming | `:source-primegaming` | v1.10.0 | gaming.amazon.com (via community LootScraper feed) |
+| Candela Handbook | `:source-handbook` | v1.11.0, [#1561](https://github.com/techempower-org/candela/issues/1561) | bundled on-device (the app's own user guide, fully offline) |
 
-Plus the **Readability catch-all** (`:source-readability`, [#472](https://github.com/techempower-org/candela/issues/472)) — always-on, lowest-confidence match (0.1). Any HTTP(S) URL not otherwise claimed by one of the 24 specialized backends produces a single-chapter "article" fiction via Readability4J. *No URL is a dead-end.*
+Plus the **Readability catch-all** (`:source-readability`, [#472](https://github.com/techempower-org/candela/issues/472)) — always-on, lowest-confidence match (0.1). Any HTTP(S) URL not otherwise claimed by one of the 33 specialized backends produces a single-chapter "article" fiction via Readability4J. *No URL is a dead-end.*
 
 ## Royal Road
 

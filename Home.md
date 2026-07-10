@@ -4,7 +4,7 @@ _Current version: v1.13.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
-**Under the hood:** thirty-three fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, Readability web articles); three in-process voice families (Piper, Kokoro, KittenTTS) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; built for Android phones, tablets, and Wear OS.
+**Under the hood:** thirty-four fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
 📦 **Latest release:** [v1.13.0 — Fabled Jewel](https://github.com/techempower-org/candela/releases/tag/v1.13.0) — Voice Notes arrives — record a thought, meeting, or memo and Candela transcribes it on-device and, with your consent, turns it into an AI summary, saved as a searchable note. Plus three Settings additions.
 
@@ -15,9 +15,9 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 ## Pages
 
 - **[Getting started](Getting-started)** — Install, sign-in, first listen
-- **[Fiction sources](Fiction-sources)** — All thirty-three backends and their setup paths
+- **[Fiction sources](Fiction-sources)** — All thirty-four backends and their setup paths
 - **[AI chat](AI-chat)** — Seven providers, grounding, recaps, sessions
-- **[Voices](Voices)** — Piper, Kokoro, KittenTTS, Azure HD, voice library
+- **[Voices](Voices)** — Piper, Kokoro, KittenTTS, Supertonic 3, Azure HD, voice library
 - **[Voice catalog](Voice-catalog)** — Flat reference of all catalog entries
 - **[Settings reference](Settings-reference)** — Every knob explained
 - **[Architecture](Architecture)** — Forty-eight modules, plugin seam, data flow
