@@ -3,7 +3,7 @@
 ## Toolchain
 
 - **JDK 17** (any distribution; OpenJDK works).
-- **Android SDK 37** (compileSdk; targetSdk 35; minSdk 26).
+- **Android SDK 37** (compileSdk; targetSdk 36; minSdk 26).
 - **Gradle 9.6.1** — the wrapper is checked in, just `./gradlew`.
 - **No NDK needed** — VoxSherpa-TTS ships as an AAR with prebuilt natives.
 
@@ -19,7 +19,7 @@ The signed debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Modules
 
-**Thirty-eight Gradle modules**: `:app`, `:feature`, six `:core-*` modules (`core-data`, `core-llm`, `core-playback`, `core-plugin-ksp`, `core-sync`, `core-ui`), `:wear`, `:baselineprofile`, and **28 `:source-*` modules** — 25 implementing `FictionSource` plus `:source-azure` (cloud-voice backend), `:source-epub-writer`, and `:source-audiobook-writer` (export writers). The full auto-generated list is on the [Modules](Modules) page; see [Architecture](Architecture).
+**Forty-eight Gradle modules**: `:app`, `:feature`, `:wear`, seven `:core-*` modules (`core-data`, `core-llm`, `core-playback`, `core-source-testkit`, `core-sync`, `core-ui`, `core-voice-testkit`), `:baselineprofile`, `:core-plugin-ksp`, and **36 `:source-*` modules** — 33 implementing `FictionSource` (34 registered sources; `:source-notion` registers two: PAT + TechEMPOWER) plus `:source-azure` (cloud-voice backend), `:source-epub-writer`, and `:source-audiobook-writer` (export writers). The full auto-generated list is on the [Modules](Modules) page; see [Architecture](Architecture).
 
 ## Tests
 

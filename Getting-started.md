@@ -5,7 +5,7 @@
 Candela is sideload-only today. Tagged releases attach a signed debug APK to the [GitHub release](https://github.com/techempower-org/candela/releases). Every push to `main` also produces a debug APK as a CI artifact.
 
 1. Download the latest `candela-vX.Y.Z.apk` from [Releases](https://github.com/techempower-org/candela/releases).
-2. Open it on your Android device (Android 8.0+; targetSdk = 35).
+2. Open it on your Android device (Android 8.0+; targetSdk = 36).
 3. Allow "Install from unknown sources" if prompted.
 4. From `v0.4.15` onward the signing keystore is committed to the repo, so debug-to-debug and release-to-release upgrades land cleanly. Pre-`v0.4.15` builds used per-machine debug keystores — upgrading from those needs a one-time uninstall first.
 
@@ -13,10 +13,10 @@ Candela is sideload-only today. Tagged releases attach a signed debug APK to the
 
 On a brand-new install, Candela first runs a short three-screen **welcome** (Welcome → voice picker → first fiction — see [Export & extras](Export-and-extras#first-run-onboarding)). After that, Candela opens on the **Library** tab. The bottom-of-screen dock is `{Playing · Library · Voices · Settings}` (the four-tab dock settled in v0.5.50 after the v0.5.40 nav restructure).
 
-Library leads with the brass **TechEmpower hero card** — tap it to reach **TechEmpower Home** (Discord peer support, dial 211, Browse the resource library, About TechEmpower). Library sub-tabs sit above the dock: `Library · Browse · Follows · Inbox · History`.
+Library leads with the brass **TechEMPOWER hero card** — tap it to reach **TechEMPOWER Home** (Discord peer support, dial 211, Browse the resource library, About TechEMPOWER). Library sub-tabs sit above the dock: `Library · Browse · Follows · Inbox · History`.
 
 - **Library** — your saved fictions, filtered by All / Reading / Read / Wishlist chips. The Resume button uses [smart-resume](https://github.com/techempower-org/candela/releases/tag/v0.4.83) — it respects your last paused/playing intent, so it won't auto-play at you when you opened the app to read.
-- **Browse** — thirty-four fiction backends. The Notion chip is selected by default (v0.5.48+) and shows TechEmpower's resource library (Guides, Resources, About, Donate). Other chips: Royal Road, GitHub, RSS, EPUB, PDF, Scanned text (OCR), Outline, Memory Palace, Project Gutenberg, AO3, Standard Ebooks, LibriVox, Wikipedia, Wikisource, Radio (30k+ stations), Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, Epic, Prime Gaming, the Candela Handbook, plus the Readability catch-all for arbitrary URLs.
+- **Browse** — thirty-four fiction backends. The Notion chip is selected by default (v0.5.48+) and shows TechEMPOWER's resource library (Guides, Resources, About, Donate). Other chips: Royal Road, GitHub, RSS, EPUB, PDF, Scanned text (OCR), Outline, Memory Palace, Project Gutenberg, AO3, Standard Ebooks, LibriVox, Wikipedia, Wikisource, Radio (30k+ stations), Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, Epic, Prime Gaming, the Candela Handbook, plus the Readability catch-all for arbitrary URLs.
 - **Follows** — synced from Royal Road if you sign in.
 - **Settings** — see [Settings reference](Settings-reference).
 

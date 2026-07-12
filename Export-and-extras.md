@@ -34,7 +34,7 @@ A brand-new install walks through a short, forward-only **three-screen welcome**
 
 1. **Welcome** — what Candela is.
 2. **Voice picker** — choose a starter voice (a Piper voice gets you a first chapter in seconds; Kokoro is the heavier, multi-speaker option).
-3. **First fiction** — pick something to listen to right away (the TechEmpower resource library, a sample, or paste a URL).
+3. **First fiction** — pick something to listen to right away (the TechEMPOWER resource library, a sample, or paste a URL).
 
 After you finish (or skip), the welcome never reappears for the life of the install. It can be replayed for testing from **Settings → Developer → Reset onboarding**.
 

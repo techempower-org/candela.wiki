@@ -130,7 +130,7 @@ Outline self-hosts; Candela needs your Outline server's URL + an API token from 
 
 ### Notion "Set up Notion in Settings" banner
 
-Fresh installs land pre-configured for the TechEmpower resource library on the Notion source, but until you paste a Notion integration token the source returns AuthRequired. Tap **Set up Notion in Settings** in the banner to open Settings → Plugins → Notion, paste an integration token from [notion.so/my-integrations](https://www.notion.so/my-integrations), and the demo content lights up.
+Fresh installs land pre-configured for the TechEMPOWER resource library on the Notion source, but until you paste a Notion integration token the source returns AuthRequired. Tap **Set up Notion in Settings** in the banner to open Settings → Plugins → Notion, paste an integration token from [notion.so/my-integrations](https://www.notion.so/my-integrations), and the demo content lights up.
 
 ### Telegram / Slack / Matrix backend is OFF after upgrading
 
