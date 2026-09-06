@@ -1,9 +1,9 @@
 <!-- AUTO-GENERATED FROM settings.gradle.kts BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts) @ `3fed3c0`. Edit there, not here._
+_Synced from [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts) @ `2b273e7`. Edit there, not here._
 
 # Modules
 
-Candela is a multi-module Gradle project — **48 modules** as declared in [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts). This page is generated; the source file is canonical. See [Architecture](Architecture) for the dependency graph and module roles.
+Candela is a multi-module Gradle project — **49 modules** as declared in [`settings.gradle.kts`](https://github.com/techempower-org/candela/blob/main/settings.gradle.kts). This page is generated; the source file is canonical. See [Architecture](Architecture) for the dependency graph and module roles.
 
 ## Application
 
@@ -41,6 +41,7 @@ Candela is a multi-module Gradle project — **48 modules** as declared in [`set
 | `:source-bookshare` |
 | `:source-calendar` |
 | `:source-discord` |
+| `:source-endless` |
 | `:source-epic-free-games` |
 | `:source-epub` |
 | `:source-epub-writer` |
