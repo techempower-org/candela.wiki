@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/google-drive-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/google-drive-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/google-drive-setup.md) @ `7a16f4f`. Edit there, not here._
+_Synced from [`docs/google-drive-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/google-drive-setup.md) @ `97c3cd6`. Edit there, not here._
 
 # Google Drive OAuth setup (#1496)
 
@@ -71,8 +71,9 @@ Go to the **Google Cloud console → APIs & Services**:
 
 ## 2 · Wire the credentials
 
-Add to `local.properties` (gitignored; lives only on your machine + the
-self-hosted CI runner — never committed, never passed via `-P`):
+Add to `local.properties` (gitignored; lives only on your machine — never committed, never passed via `-P`;
+CI reads the same two values from the `GOOGLE_OAUTH_CLIENT_ID` /
+`GOOGLE_OAUTH_CLIENT_SECRET` GitHub Actions secrets):
 
 ```properties
 GOOGLE_OAUTH_CLIENT_ID=<the OAuth client ID>

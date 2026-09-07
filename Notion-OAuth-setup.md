@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/notion-oauth-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `7a16f4f`. Edit there, not here._
+_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `97c3cd6`. Edit there, not here._
 
 # Notion OAuth setup (#1507)
 
@@ -37,9 +37,9 @@ Notion is an **OAuth 2.0 confidential client** — after you save, it shows an
 
 ## 2 · Wire the credentials
 
-Add **two lines** to `local.properties` (gitignored; lives only on JP's
-machine + the self-hosted CI runner — never committed, never passed via
-`-P`):
+Add **two lines** to `local.properties` (gitignored; lives only on JP's machine — never committed, never passed via
+`-P`; CI reads the same two values from the `NOTION_OAUTH_CLIENT_ID` /
+`NOTION_OAUTH_CLIENT_SECRET` GitHub Actions secrets):
 
 ```properties
 NOTION_OAUTH_CLIENT_ID=<the OAuth client ID>
