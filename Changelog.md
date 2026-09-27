@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `2b6f818`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `accff0f`. Edit there, not here._
 
 # Changelog
 
@@ -11,6 +11,12 @@ Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
 
 ## [Unreleased]
+
+### Added
+- **Choose Candela's language, whatever the device is set to** (#1585).
+  Settings → Appearance → Language offers System default, English or
+  Español, for a shared phone or one set to the wrong language. On
+  Android 13+ the choice also appears under the system's App languages.
 
 ## [1.14.2] -- 2026-09-27
 
