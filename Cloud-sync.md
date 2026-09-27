@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/sync.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `018b25d`. Edit there, not here._
+_Synced from [`docs/sync.md`](https://github.com/techempower-org/candela/blob/main/docs/sync.md) @ `df9f159`. Edit there, not here._
 
 # Cloud sync (InstantDB)
 
@@ -218,6 +218,10 @@ InstantDB schema is dynamic. We use three entities:
 - `positions` — single row per user, containing every per-fiction
   position. Row id is `positions:<userId>`. Payload is a JSON map of
   `fictionId → { chapterId, charOffset, ... }`.
+- `blobs` / `inbox` — the push-to-Candela inbox (#1469): desktop
+  pushers append URL / text items, the phone only reads (per-device
+  seen-set) and imports them into the Library. Pulled on cold start and on
+  each app foreground (throttled). Full design: [push-to-candela.md](https://techempower-org.github.io/candela/push-to-candela.md).
 
 The actual transact step format mirrors the InstantDB JS SDK:
 ```
