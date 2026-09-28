@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.15.1_
+_Current version: v1.15.2_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** thirty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.15.1 — Arcane Grimoire](https://github.com/techempower-org/candela/releases/tag/v1.15.1) — Two bugs the newly running unit tests caught, Spanish dates on benefits letters, and encrypted reminders.
+📦 **Latest release:** [v1.15.2 — Luminous Insignia](https://github.com/techempower-org/candela/releases/tag/v1.15.2) — Playback controls on older Android, a Morning Briefing that actually plays, and Voice Notes.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,15 +25,16 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.15.1
+## What's new in v1.15.2
 
-**Arcane Grimoire.** Two bugs the newly running unit tests caught, Spanish dates on benefits letters, and encrypted reminders.
+**Luminous Insignia.** Playback controls on older Android, a Morning Briefing that actually plays, and Voice Notes.
 
-- **Reddit no longer reads comments you turned off.** With "Top comments" off, Candela still asked Reddit for one comment and read it aloud (#1797).
-- **GitHub inbox reads the pull request's title again.** The Overview chapter was dropping its first line as if it repeated the chapter title (#1797).
-- **Spanish dates on benefits letters.** A date like `15/09/2026` is no longer dropped. When a Spanish letter's date could go either way (`06/07/2026`), you're offered both readings to confirm. A date in one sentence also no longer picks up a deadline cue from the next (#1793).
-- **Deadline reminders are encrypted on your device**, with the same protection as the document wallet. Reminders saved by an older version move over on first launch (#1794).
-- **CI now runs the unit tests** instead of only compiling them. The first run found 304 failing tests: 274 were one Robolectric-on-JDK-21 setting, 2 were the real bugs above, and the rest were tests that had drifted from the code. All fixed (#1797), with the drift fixes tightened so they can still fail (#1804).
+- **Playback controls show up on Android 12 and older.** On Android 8–12 the notification showed the book and chapter but **no play, pause or skip buttons**, because the media session was never registered with the playback service (tester report on Android 10; reproduced on an Android 10 emulator). Android 13+ was unaffected (#1814).
+- **Media buttons no longer crash Candela on Android 8–12.** Notification buttons and headset/Bluetooth play-pause keys used an Android 13-only call and closed the app (#1814).
+- **Morning Briefing and the For you feed actually play.** "Build & play" built the queue but the first item never started. Items now start the same way the Play buttons do, and moving to the next item no longer crashes (#1810).
+- **A briefing survives the app being closed.** The queue and your place in it come back after Android kills the app, without starting audio on its own (#1467).
+- **Voice Notes** is the screen's name now, matching the button that opens it ("Notas de voz" in Spanish), and all its screens are in English and Spanish. Old recordings left behind by an interrupted save are cleaned up at startup (#1657).
+- CI lists every failing unit test in the run summary, not just the first 10 (#1805).
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
