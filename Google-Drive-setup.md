@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/google-drive-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/google-drive-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/google-drive-setup.md) @ `75c8229`. Edit there, not here._
+_Synced from [`docs/google-drive-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/google-drive-setup.md) @ `fabd046`. Edit there, not here._
 
 # Google Drive setup (#1496, #1677)
 
