@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.15.2_
+_Current version: v1.16.0_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** thirty-five fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.15.2 — Luminous Insignia](https://github.com/techempower-org/candela/releases/tag/v1.15.2) — Playback controls on older Android, a Morning Briefing that actually plays, and Voice Notes.
+📦 **Latest release:** [v1.16.0 — Valiant Beacon](https://github.com/techempower-org/candela/releases/tag/v1.16.0) — Candela goes local-only: cloud sync is gone, and nothing is uploaded to Candela.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -20,21 +20,24 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Voices](Voices)** — Piper, Kokoro, KittenTTS, Supertonic 3, Azure HD, voice library
 - **[Voice catalog](Voice-catalog)** — Flat reference of all catalog entries
 - **[Settings reference](Settings-reference)** — Every knob explained
-- **[Architecture](Architecture)** — Fifty modules, plugin seam, data flow
+- **[Architecture](Architecture)** — Forty-nine modules, plugin seam, data flow
 - **[Building from source](Building-from-source)** — Toolchain, gradle, signing
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.15.2
+## What's new in v1.16.0
 
-**Luminous Insignia.** Playback controls on older Android, a Morning Briefing that actually plays, and Voice Notes.
+**Valiant Beacon.** Candela goes local-only: cloud sync is gone, and nothing is uploaded to Candela.
 
-- **Playback controls show up on Android 12 and older.** On Android 8–12 the notification showed the book and chapter but **no play, pause or skip buttons**, because the media session was never registered with the playback service (tester report on Android 10; reproduced on an Android 10 emulator). Android 13+ was unaffected (#1814).
-- **Media buttons no longer crash Candela on Android 8–12.** Notification buttons and headset/Bluetooth play-pause keys used an Android 13-only call and closed the app (#1814).
-- **Morning Briefing and the For you feed actually play.** "Build & play" built the queue but the first item never started. Items now start the same way the Play buttons do, and moving to the next item no longer crashes (#1810).
-- **A briefing survives the app being closed.** The queue and your place in it come back after Android kills the app, without starting audio on its own (#1467).
-- **Voice Notes** is the screen's name now, matching the button that opens it ("Notas de voz" in Spanish), and all its screens are in English and Spanish. Old recordings left behind by an interrupted save are cleaned up at startup (#1657).
-- CI lists every failing unit test in the run summary, not just the first 10 (#1805).
+- **Cloud sync and sign-in are gone: Candela is local-only.** InstantDB, the service behind the optional cross-device sync, is shutting down its cloud on 2027-08-31 and has closed new signups ([announcement](https://www.instantdb.com/essays/instant_team_joins_openai)), so Candela no longer has an account, a sign-in screen, the Library cloud icon, the first-launch "sign in to sync" card, or the Cloud Sync / secrets passphrase cards in Settings → Account. Your library, reading positions, bookmarks, highlights, notes and settings were always stored on your device, and they stay there. Nothing changes if you never signed in (#1821).
+- **Push to Candela (desktop → phone) is removed**, because it rode the cloud-sync channel. Share → Candela on the phone still works (#1469).
+- **Nothing is uploaded to Candela.** There is no Candela server. Optional features (Azure cloud voices, AI chat with your own key, sources you connect) still talk directly to the service you choose, as before. The privacy policy, delete-your-data page and Data Safety notes are updated. If you used sync in an older version, email us to delete your old sync record (#1821).
+- **Leftover sync data is wiped on upgrade.** If you had signed in to sync, the update deletes its stored sign-in token, passphrase and sync state from your device, so no unused credential lingers (#1821).
+- **The Discord link opens #welcome.** The TechEMPOWER screen's peer-support Discord link pointed at a private channel; it now lands in #welcome (#1820).
+- **Shared Voice Notes follow the app's language.** "Untitled", "Transcript" and "Summary" in shared note text were always English (#1818).
+- The Gradle wrapper pins the distribution's sha256, so a tampered download is refused (#1816).
+- Removed the `:core-sync` module (InstantDB client, coordinator, syncers), the `INSTANTDB_APP_ID` CI secret handling, and the sync strings in every locale. A new `NoCloudSyncGuardTest` fails if any of it comes back (#1821).
+- The in-app Handbook was regenerated from `docs/` (it had drifted since v1.10.0), including the rewritten "Sync & Privacy" page.
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
