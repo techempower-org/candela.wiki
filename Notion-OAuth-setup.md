@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/notion-oauth-setup.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `9406e36`. Edit there, not here._
+_Synced from [`docs/notion-oauth-setup.md`](https://github.com/techempower-org/candela/blob/main/docs/notion-oauth-setup.md) @ `9ae9a58`. Edit there, not here._
 
 # Notion OAuth setup (#1507)
 
@@ -15,7 +15,7 @@ The OAuth path only lights up when this build carries **OAuth client
 credentials**. This doc is what JP registers once to enable it. Until the
 creds are present the Connect button is hidden and only the paste path
 shows — **the app builds and CI is green with no creds** (empty-string
-BuildConfig defaults, mirroring `INSTANTDB_APP_ID`).
+BuildConfig defaults, like the other optional OAuth client ids).
 
 ---
 
@@ -66,9 +66,8 @@ documented trade-off for the shippable slice:
 - The secret only lets someone *initiate OAuth flows as "Candela"*; it does
   **not** grant access to any workspace — each grant still requires the
   user's explicit consent, and tokens are per-user.
-- `local.properties` keeps the secret out of git and CI logs the same way
-  `INSTANTDB_APP_ID` is handled, but that does **not** make it secret in the
-  binary.
+- `local.properties` keeps the secret out of git and CI logs, but that does
+  **not** make it secret in the binary.
 - **Future hardening (follow-up):** move the token exchange behind a small
   server-side proxy that holds the secret, so the APK never carries it.
   Tracked as a #1507 follow-up.
@@ -93,8 +92,8 @@ documented trade-off for the shippable slice:
    the granted content via `POST /v1/search`.
 
 Token storage rides the same encrypted-prefs path as every other source
-login (`storyvox.secrets`); with cloud sync on it's additionally
-E2E-encrypted behind the user's passphrase. Notion's data-plane
+login (`storyvox.secrets`), on this device only (Candela has no cloud sync).
+Notion's data-plane
 `Notion-Version` header is **not** bumped by this feature.
 
 **Refresh:** the refresh token is persisted and `NotionOAuthApi.refresh()`
