@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM CHANGELOG.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `1c80dc3`. Edit there, not here._
+_Synced from [`CHANGELOG.md`](https://github.com/techempower-org/candela/blob/main/CHANGELOG.md) @ `1f8b441`. Edit there, not here._
 
 # Changelog
 
@@ -9,6 +9,24 @@ the `versionName` in `app/build.gradle.kts` and the `v*` git tag.
 
 Entries before v0.5.12 are reconstructed from the git log — see
 `git log --oneline` for the exhaustive record.
+
+## [Unreleased]
+
+### Added
+- **Cloud sync is back, and can point at a self-hosted Instant.** v1.16.0
+  removed InstantDB sync because Instant Cloud shuts down on 2027-08-31.
+  Instant is open source (Apache-2.0), so TechEMPOWER will self-host it
+  instead. Sync is restored as it was before #1822. The Instant server is now
+  build configuration (`INSTANTDB_API_URI`, https only; unset means Instant
+  Cloud), so moving to the self-hosted server needs no code change. Builds
+  without an app id stay local-only, exactly as before.
+- **Sync data is owner-only.** Every synced row now carries its owner, and
+  `core-sync/instant.perms.json` restricts each user to their own rows. Before
+  this, a modified client could read or overwrite other users' rows (the gap
+  documented in docs/sync.md).
+- If you used sync before v1.16.0: updating to v1.16.0 deleted the stored
+  sign-in on your device, so sign in again to resume syncing. Your library
+  stayed on the device throughout.
 
 ## [1.16.0] -- 2026-09-29
 
