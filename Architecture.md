@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/architecture.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/architecture.md`](https://github.com/techempower-org/candela/blob/main/docs/architecture.md) @ `81cb6e3`. Edit there, not here._
+_Synced from [`docs/architecture.md`](https://github.com/techempower-org/candela/blob/main/docs/architecture.md) @ `90ac597`. Edit there, not here._
 
 # Architecture
 
