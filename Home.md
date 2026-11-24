@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.17.0_
+_Current version: v1.17.1_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** forty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.17.0 — Infernal Beacon](https://github.com/techempower-org/candela/releases/tag/v1.17.0) — Fifteen new places to read from, sync is back on TechEMPOWER's own server, and a quicker way into the For you feed.
+📦 **Latest release:** [v1.17.1 — Tailnet Lantern](https://github.com/techempower-org/candela/releases/tag/v1.17.1) — The Endless LitRPG and palace daemons answer over Tailscale.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,21 +25,11 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.17.0
+## What's new in v1.17.1
 
-**Infernal Beacon.** Fifteen new places to read from, sync is back on TechEMPOWER's own server, and a quicker way into the For you feed.
+**Tailnet Lantern.** The Endless LitRPG and palace daemons answer over Tailscale.
 
-- **Fifteen new sources**, all off by default (turn them on in Settings → Plugins): FanFiction.net, FictionPress, Wattpad, Scribble Hub, Foxaholic, LiveJournal, SpaceBattles, Sufficient Velocity, FimFiction, Tapas, Inkitt and Quotev. Some start from search or a pasted story link rather than a browse list (LiveJournal, the XenForo forums, Tapas, Inkitt). Quotev sits behind a site-wide browser check and may not load yet. Three adult archives (AFF, Questionable Questing, Literotica) are built and tested but are NOT in this APK or the Play build; they ship only in an opt-in build (#1856).
-- **For you is one tap from the Library.** A "For you" card at the top of the Library tab opens the listening feed, which used to be only in Settings → Tools (#1852). Feed cards now show a short text preview (#1846).
-- **GitHub inbox reads Release notifications aloud** (#1843).
-- **Cloud sync is back, on TechEMPOWER's own server.** v1.16.0 removed InstantDB sync because Instant Cloud shuts down on 2027-08-31. Instant is open source (Apache-2.0), so TechEMPOWER will self-host it instead. Sync is restored as it was before #1822. The Instant server is now build configuration (`INSTANTDB_API_URI`, https only; unset means Instant Cloud), so moving to the self-hosted server needs no code change. Builds without an app id stay local-only, exactly as before.
-- **Sync data is owner-only.** Every synced row now carries its owner, and `core-sync/instant.perms.json` restricts each user to their own rows. Before this, a modified client could read or overwrite other users' rows (the gap documented in docs/sync.md).
-- If you used sync before v1.16.0: updating to v1.16.0 deleted the stored sign-in on your device, so sign in again to resume syncing. Your library stayed on the device throughout.
-- Sign-in codes are rate-limited on the server (a few per address every 15 minutes), so a burst of "send me a code" taps gets a "try again later".
-- **The side navigation rail fits on short landscape screens**: labels no longer wrap mid-word beside a camera cutout, and the rail scrolls when it's taller than the screen (#1839, #1840).
-- The teleprompter Scripts screens are translated (#1824), and Handbook chapter 4 is titled "Privacy" (#1827).
-- Push to Candela from a desktop works with the owner-only server rules, and only over https (#1835, #1837).
-- CI builds a test APK on demand (#1851) and fails early when the Handbook assets are stale (#1832); sync entity coverage is tested across attrs, perms and syncers (#1837); the Morning Briefing spoken-intro builder lands ahead of its wiring (#1853).
+- The LAN guards on the Endless LitRPG and palace daemon clients accept a tailnet address (IPv4 100.64.0.0/10, IPv6 fd7a:115c:a1e0::/48, and an IPv4-mapped IPv6 address by the IPv4 it carries), so a phone on the tailnet reaches a daemon at home; public addresses stay refused, and a MagicDNS name that resolves into the tailnet passes the same way. The duplicated guard helper is held byte-identical by a test. (#1894)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
