@@ -1,5 +1,5 @@
 <!-- AUTO-GENERATED FROM docs/accessibility.md BY .github/workflows/wiki-sync.yml — DO NOT EDIT HERE. Edit the source in the repo and push to main. -->
-_Synced from [`docs/accessibility.md`](https://github.com/techempower-org/candela/blob/main/docs/accessibility.md) @ `6b3cac0`. Edit there, not here._
+_Synced from [`docs/accessibility.md`](https://github.com/techempower-org/candela/blob/main/docs/accessibility.md) @ `97a9bc6`. Edit there, not here._
 
 # Accessibility in Candela
 
