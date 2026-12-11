@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.17.1_
+_Current version: v1.17.3_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** forty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.17.1 — Tailnet Lantern](https://github.com/techempower-org/candela/releases/tag/v1.17.1) — The Endless LitRPG and palace daemons answer over Tailscale.
+📦 **Latest release:** [v1.17.3 — Talk to Candela, hands free](https://github.com/techempower-org/candela/releases/tag/v1.17.3) — A voice loop you start from a Quick Settings tile or a headset double press.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,11 +25,12 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.17.1
+## What's new in v1.17.3
 
-**Tailnet Lantern.** The Endless LitRPG and palace daemons answer over Tailscale.
+**Talk to Candela, hands free.** A voice loop you start from a Quick Settings tile or a headset double press.
 
-- The LAN guards on the Endless LitRPG and palace daemon clients accept a tailnet address (IPv4 100.64.0.0/10, IPv6 fd7a:115c:a1e0::/48, and an IPv4-mapped IPv6 address by the IPv4 it carries), so a phone on the tailnet reaches a daemon at home; public addresses stay refused, and a MagicDNS name that resolves into the tailnet passes the same way. The duplicated guard helper is held byte-identical by a test. (#1894)
+- **Talk to Candela from a Quick Settings tile or a headset double press**: a voice loop, the double press when audio is not playing. Add the tile from the Quick Settings edit screen and tap it, or double press a headset or earbud media button, then say a command from a fixed list (playback and briefing commands); Candela repeats it back, you confirm, and it acts and speaks the result. There is no launcher icon or shortcut for it yet, and the microphone is not always on. Narration pauses around the exchange. (voice-first slice 1, #1919, Flow 5949d2d0)
+- A double press of a headset or earbud media button starts "Talk to Candela" (the voice loop) when audio is not playing, so the loop starts with no tap on the phone. While audio plays, a double press stays skip forward 30 seconds; every other button action is unchanged. Not yet tested on a device with real earbuds. (voice-first slice 2, Flow 5949d2d0)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
