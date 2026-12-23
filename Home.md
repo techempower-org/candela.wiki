@@ -1,12 +1,12 @@
 # Candela wiki
 
-_Current version: v1.17.3_
+_Current version: v1.17.4_
 **Candela is [TechEmpower](https://techempower.org)'s accessible resource app.**
 Browse free tech guides, connect with our peer-support Discord, dial 211 for local help — and listen to any of it through a neural-voice audiobook engine that reads everything aloud.
 
 **Under the hood:** forty-seven fiction backends (Royal Road, GitHub, RSS / Atom feeds, local EPUB folders, local PDF files, on-device OCR, self-hosted Outline wikis, Memory Palace, Project Gutenberg, LibriVox, Archive of Our Own, Standard Ebooks, Wikipedia, Wikisource, Radio with 30k+ stations, Notion, Hacker News, arXiv, PLOS, Discord, Telegram, Palace Project, Slack, Matrix, reddit, Google News, Google Drive, your device calendar, Bookshare, the Epic & Prime Gaming free-game rotations, the in-app Candela Handbook, and Readability web articles); four in-process voice families (Piper, Kokoro, KittenTTS, Supertonic 3) with optional Azure HD cloud voices; AI chat per fiction across seven LLM providers with cross-fiction memory, function calling, and multi-modal image input; on-device Voice Notes (record → transcribe on-device → optional consent-gated AI summary); built for Android phones, tablets, and Wear OS.
 
-📦 **Latest release:** [v1.17.3 — Talk to Candela, hands free](https://github.com/techempower-org/candela/releases/tag/v1.17.3) — A voice loop you start from a Quick Settings tile or a headset double press.
+📦 **Latest release:** [v1.17.4 — Talk to Candela fetches its own speech model](https://github.com/techempower-org/candela/releases/tag/v1.17.4) — If the model is missing, the first press downloads it and says when it is ready, without listening; press again to talk.
 
 📖 **Source:** [github.com/techempower-org/candela](https://github.com/techempower-org/candela) · **License:** GPL-3.0 · **Site:** [candela.techempower.org](https://candela.techempower.org)
 
@@ -25,12 +25,14 @@ Browse free tech guides, connect with our peer-support Discord, dial 211 for loc
 - **[Troubleshooting](Troubleshooting)** — Sideload, voice download, BYOK setup, OAuth flow
 
 <!-- AUTO-GENERATED: release-whats-new BEGIN (release-docs-sync.yml) -->
-## What's new in v1.17.3
+## What's new in v1.17.4
 
-**Talk to Candela, hands free.** A voice loop you start from a Quick Settings tile or a headset double press.
+**Talk to Candela fetches its own speech model.** If the model is missing, the first press downloads it and says when it is ready, without listening; press again to talk.
 
-- **Talk to Candela from a Quick Settings tile or a headset double press**: a voice loop, the double press when audio is not playing. Add the tile from the Quick Settings edit screen and tap it, or double press a headset or earbud media button, then say a command from a fixed list (playback and briefing commands); Candela repeats it back, you confirm, and it acts and speaks the result. There is no launcher icon or shortcut for it yet, and the microphone is not always on. Narration pauses around the exchange. (voice-first slice 1, #1919, Flow 5949d2d0)
-- A double press of a headset or earbud media button starts "Talk to Candela" (the voice loop) when audio is not playing, so the loop starts with no tap on the phone. While audio plays, a double press stays skip forward 30 seconds; every other button action is unchanged. Not yet tested on a device with real earbuds. (voice-first slice 2, Flow 5949d2d0)
+- **"Talk to Candela" said "I did not hear anything" when its speech model had never been downloaded.** The model came only with the reader's voice-paced switch, so a first double press or tile tap listened with nothing to listen with. Now the voice loop says it needs to download its speech model (about 45 MB), downloads it with no tap, says when it is ready or that it did not download, and never listens without it. To ask again, tap the Talk to Candela tile, or double-press while nothing is playing. The download stops after 5 minutes, and narration that was playing resumes afterwards, unless a sleep timer ended it meanwhile. (Flow 02d419c8)
+- **The speech model is checked, not just present.** Each file is checked against its published checksum before it is used, a damaged file is fetched again, and two downloads at once fetch each file once. A model downloaded before this version is checked in place, without downloading it again or saying it will, and that first pass goes on to listen.
+- **Royal Road search no longer offers a search that cannot work signed out.** Royal Road answers an anonymous search with a challenge page, so a signed-out search never returned results. The Search tab now shows the sign-in card, and says that pasting a story's URL works without signing in. (#1871)
+- `tools/candela-push`: `list --json`, and `--dry-run` for `clear` and `remove`. (#1885)
 <!-- AUTO-GENERATED: release-whats-new END -->
 
 ## Recent v0.5 highlights
